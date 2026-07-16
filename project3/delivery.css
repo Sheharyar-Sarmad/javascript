@@ -1,0 +1,520 @@
+
+
+
+
+
+
+@import url('https://fonts.googleapis.com/css2?family=B612:ital,wght@0,400;0,700;1,400;1,700&family=Baloo+Bhaijaan+2:wght@400..800&family=Bebas+Neue&family=Dancing+Script:wght@400..700&family=Epunda+Sans:ital,wght@0,300..900;1,300..900&family=IM+Fell+Great+Primer+SC&family=Martel+Sans:wght@200;300;400;600;700;800;900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Oswald:wght@200..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+
+
+
+
+
+*{
+    margin: 0;
+   font-family: "poppins";
+padding: 0;}
+
+
+
+
+.navbar{
+    animation-name: navani;
+    animation-duration: 2s;
+    animation-iteration-count: 1;
+    position: relative;
+    animation-direction: normal;
+   
+}
+.main{
+    background-color: black;
+    height: 70px;
+}
+
+
+ nav .navbar{
+    display: flex;
+    margin-inline: auto;
+    padding-top: 20px;
+    margin-top: 0;
+}
+
+.navbar ul{
+  
+    padding-top: 10px;
+}
+
+.navbar ul a{
+    text-decoration: none;
+     gap: 25px;
+       color: rgb(186, 174, 174);
+    padding: 20px;
+    font-weight: 300;
+
+    }
+
+    .navbar ul a:hover{
+        color: ghostwhite;
+    }
+.navbar h1{
+
+
+
+    color: white; 
+    font-family: "poppins";
+
+}
+
+
+nav{
+     margin-left: 150px;
+    margin-left: 150px;
+}
+
+
+.navbar ul{
+    margin-left: 250px;
+   
+    font-family: "poppins";
+}
+
+
+
+
+.navbar i{
+    color: white;
+    margin-left: 150px;
+    font-size: 20px;
+   color: rgb(186, 174, 174);
+  
+}
+
+.navbar i:hover{
+    color: white;
+}
+
+.p{
+    margin-top: 50px;
+    margin-left: 150px;
+    
+}
+
+
+@keyframes navani {
+    to{
+        top: 0;
+        left: 0;
+    }
+    from{
+        top: 0;
+        left: 1200px;
+        /* transform: translateX(-50%); */
+        
+        
+    }
+    
+}
+
+.Main{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+     margin-top: 100px;
+     margin-left: 150px;
+         animation-name: navani;
+    animation-duration: 2s;
+    animation-iteration-count: 1;
+    position: relative;
+    animation-direction: normal;
+   
+}
+.Main p{
+    line-height: 25px;
+    color: gray;
+    transition: all 0.2s;
+
+}
+.Main p:hover{
+    color: black;
+}
+
+.img1{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 150px;
+    flex-direction: column;
+}
+.img1 h1{
+    font-size: 1rem;
+    font-weight:500;
+    ;
+    letter-spacing: 5px;
+
+}
+
+
+.Heading{
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 400;
+    margin-top: 100px;
+    margin-bottom: 100px;
+}
+
+
+.imgani1 img{
+    animation-name: bike1;
+    animation-duration: 3s;
+    animation-iteration-count: infinite;
+    position: relative;
+    animation-timing-function: linear;
+   
+}
+
+.imgani1 h6{
+    text-align: center;
+    margin-top: 50px;
+    margin-bottom: 50px;
+    font-size: 2em;
+    font-weight: 400;
+   
+}
+
+@keyframes bike1 {
+    0%{
+        top: 0;
+        left: 0;
+    }
+   
+
+    100%{
+        top: 0;
+        left: 1400px;
+    }
+}
+
+.imgani2{
+      animation-name: bike2;
+    animation-duration: 3s;
+    animation-iteration-count: infinite;
+    position: relative;
+    animation-timing-function: linear;
+    
+}
+
+@keyframes flight {
+  0% { transform: translate(-50%, -50%) rotate(-45deg); }
+  50% { transform: translate(-40%, -60%) rotate(-50deg); }
+  100% { transform: translate(-50%, -50%) rotate(-45deg); }
+}
+
+@keyframes  bike2 {
+    0%{
+        top: 0;
+        left: 1400px;
+
+    }
+    33%{
+        transform: translateX('35deg');
+    }
+
+    100%{
+        top: 0;
+        left: 0;
+    }
+    
+}
+
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+
+.rates{
+     text-align: center;
+    font-size: 2rem;
+    font-weight: 400;
+    margin-top: 100px;
+    margin-bottom: 100px;
+}
+
+
+.grid{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    background-color: aliceblue;
+    margin-left: 400px;
+    margin-right: 400px;
+    border-radius:8px;
+      border: 1px solid  black;
+    height: 430px;
+}
+
+.gridone{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 74px;
+    margin-left: 50px;
+}
+.gridone ul{
+    display: flex;
+    flex-direction: column;
+   
+}
+.gridone ul h1{
+   font-size: 1em;
+   font-weight: 500;
+
+transition: 0.2s;
+    padding-bottom: 50px;
+}
+
+
+
+
+
+.grid2{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 70px;
+    margin-right: -250px;
+}
+.grid2 ul{
+    display: flex;
+    flex-direction: column;
+   
+}
+.grid2 ul h1{
+   font-size: 1em;
+   font-weight: 500;
+
+transition: 0.2s;
+    padding-bottom: 50px;
+}
+
+
+
+
+
+
+
+
+
+
+
+.class{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+.class video{
+    border-radius: 100px;
+    margin-top: 50px;
+    width: 100%;
+    height: 400PX;
+
+}
+
+
+.warranty{
+   display: grid;
+    grid-template-columns: repeat(2,1fr);
+    margin-top: 150px;
+    margin-left: 150px;
+  
+
+}
+
+.warranty img{
+    border-radius: 8px;
+    margin-top: 150px;
+}
+
+.w2{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 150px;
+}
+
+
+
+
+
+
+
+
+
+
+
+.warranty img {
+  border-radius: 6px;
+padding-bottom: 300px;
+  animation-name: pulse-effect;
+  animation-duration: 2s; /* Duration of one animation cycle */
+  animation-iteration-count: infinite; /* Repeats indefinitely */
+  animation-timing-function: ease-in-out; /* Slow start and end */
+ 
+  position: relative;
+}
+
+.w1 {
+  animation: slide-in-bottom 1s ease-out forwards; /* Runs once and stays at final state */
+
+}
+
+
+
+
+
+
+
+
+@keyframes pulse-effect {
+  0% {
+    transform: scale(1); /* Original size */
+  }
+  50% {
+    transform: scale(1.3); /* Slightly larger */
+  }
+  100% {
+    transform: scale(1); /* Back to original size */
+  }
+}
+
+
+
+@keyframes slide-in-bottom {
+  0% {
+    transform: translateY(20px); /* Start slightly below */
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(1); /* End at original position */
+    opacity: 1;
+  }
+}
+
+
+
+
+
+
+  footer{
+    height: 350px;
+    margin-top: -100px;
+   
+    background-color: rgb(54, 52, 52);
+  }
+
+  .five{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    margin-top: 10px;
+    margin-left: 250px;
+  }
+
+
+
+
+
+
+  
+ nav .navbar{
+    display: flex;
+    margin-inline: auto;
+}
+
+.navbar ul{
+  
+    padding-top: 10px;
+}
+
+.navbar ul a{
+    text-decoration: none;
+     gap: 25px;
+       color: rgb(186, 174, 174);
+    padding: 20px;
+    font-weight: 300;
+
+    }
+
+    .navbar ul a:hover{
+        color: ghostwhite;
+    }
+.navbar h1{
+
+
+
+    color: white; 
+    font-family: "poppins";
+
+}
+
+.navbar{
+    margin-top: 40px;
+ 
+}
+
+nav{
+     margin-left: 150px;
+    margin-left: 150px;
+}
+
+
+.navbar ul{
+    margin-left: 250px;
+   
+    font-family: "poppins";
+}
+
+
+
+.line{
+    margin-left: 150px;
+    margin-right: 150px;
+    height: 1px;
+    background-color: rgb(204, 197, 197);
+    width: 70%;
+    padding-top: 0px;
+    margin-top: 30px;
+}
+
+
+.navbar i{
+    color: white;
+    margin-left: 150px;
+    font-size: 20px;
+   color: rgb(186, 174, 174);
+  
+}
+
+.navbar i:hover{
+    color: white;
+}
+
+
+.last3 p{
+    padding-top:30px ;
+     color: white;
+     font-family: "poppins";
+    padding-left: -60px;
+    font-style: 0.75em;
+    font-weight: 300;
+}
+
+
+.last3{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+}
+

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeSolver — Decision Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1>LifeSolver</h1>
+      <button id="resetAll">Reset</button>
+    </header>
+
+    <main class="grid">
+      <!-- FACTORS -->
+      <section class="panel">
+        <h2>1. Factors</h2>
+        <form id="factorForm" class="inline-form">
+          <input id="factorName" placeholder="Factor name" required>
+          <input id="factorWeight" type="number" min="1" max="10" value="5" required>
+          <button type="submit">Add</button>
+        </form>
+        <ul id="factorsList" class="list"></ul>
+      </section>
+
+      <!-- OPTIONS -->
+      <section class="panel">
+        <h2>2. Options</h2>
+        <form id="optionForm" class="inline-form">
+          <input id="optionName" placeholder="Option name" required>
+          <button type="submit">Add</button>
+        </form>
+        <div id="optionsContainer"></div>
+      </section>
+
+      <!-- RESULTS -->
+      <section class="panel">
+        <h2>3. Results</h2>
+        <div id="resultCard" class="result-card">
+          <button id="computeBtn">Compute</button>
+          <div id="bestChoice" class="best-choice">Add factors & options to see the result.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <small>LifeSolver — Smart Decision Assistant</small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

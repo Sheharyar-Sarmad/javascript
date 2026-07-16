@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kali Linux Simulator</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #0f0f0f;
+      color: #00ff99;
+      font-family: monospace;
+      font-size: 16px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    #terminal {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+    #input-line {
+      display: flex;
+    }
+    #prompt {
+      color: #00ff99;
+    }
+    #cmd {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #00ff99;
+      flex: 1;
+      font-family: inherit;
+      font-size: inherit;
+    }
+    ::selection {
+      background: #00ff99;
+      color: #000;
+    }
+    .output {
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div id="terminal">
+    <div class="output">Welcome to <b>Kali Linux Web Terminal</b></div>
+    <div class="output">Type <b>help</b> to see available commands.</div>
+  </div>
+  <div id="input-line">
+    <span id="prompt">kali@root:~$&nbsp;</span>
+    <input type="text" id="cmd" autofocus />
+  </div>
+
+  <script>
+    const terminal = document.getElementById("terminal");
+    const cmdInput = document.getElementById("cmd");
+
+    const commands = {
+      help: "Available commands:\nhelp - show this message\nls - list files\nwhoami - show user\nclear - clear the terminal\nabout - info about this terminal\nexit - fake exit",
+      ls: "Documents  Downloads  Pictures  Music  Videos",
+      whoami: "root",
+      about: "Kali Linux Simulator v1.0\nCreated for fun — not a real terminal.",
+    };
+
+    cmdInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        const input = cmdInput.value.trim();
+        const outputLine = document.createElement("div");
+        outputLine.className = "output";
+        outputLine.innerHTML = `<span id="prompt">kali@root:~$</span> ${input}`;
+        terminal.appendChild(outputLine);
+
+        if (input === "clear") {
+          terminal.innerHTML = "";
+        } else if (input === "exit") {
+          terminal.innerHTML += "\nSession terminated. (Refresh to start again)";
+        } else {
+          const response = commands[input] || `bash: ${input}: command not found`;
+          const resLine = document.createElement("div");
+          resLine.className = "output";
+          resLine.textContent = response;
+          terminal.appendChild(resLine);
+        }
+
+        cmdInput.value = "";
+        terminal.scrollTop = terminal.scrollHeight;
+      }
+    });
+  </script>
+</body>
+</html>

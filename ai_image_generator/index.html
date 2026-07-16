@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeepAI Image Generator</title>
+    <style>
+        /* --- Your existing styles (unchanged) --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: linear-gradient(145deg, #0b1120 0%, #19223a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            padding: 20px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 40px;
+            max-width: 720px;
+            width: 100%;
+            padding: 36px 32px 40px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+            transition: 0.3s;
+        }
+        h1 {
+            color: #f0f4ff;
+            font-weight: 600;
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+        .sub {
+            color: #9bb0e0;
+            font-size: 14px;
+            margin-bottom: 28px;
+            border-left: 3px solid #4f7cff;
+            padding-left: 16px;
+            opacity: 0.8;
+        }
+        .input-group { display: flex; flex-direction: column; gap: 14px; }
+        label { color: #c8d6f5; font-weight: 500; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+        label span { background: #2a3a66; padding: 2px 12px; border-radius: 40px; font-size: 11px; color: #b6caff; }
+        textarea {
+            background: #101b2e;
+            border: 1px solid #2d3f68;
+            border-radius: 24px;
+            padding: 16px 20px;
+            font-size: 16px;
+            font-family: inherit;
+            color: #eef4ff;
+            resize: vertical;
+            min-height: 90px;
+            outline: none;
+            box-shadow: inset 0 4px 8px rgba(0,0,0,0.3);
+        }
+        textarea:focus { border-color: #5f85ff; background: #0f1b32; }
+        .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 8px 0 10px; }
+        .row label { flex: 1 1 140px; }
+        select {
+            background: #101b2e;
+            border: 1px solid #2d3f68;
+            border-radius: 40px;
+            padding: 12px 18px;
+            color: #eef4ff;
+            font-size: 14px;
+            font-weight: 500;
+            outline: none;
+            flex: 2 1 180px;
+            cursor: pointer;
+        }
+        select:focus { border-color: #5f85ff; }
+        .btn {
+            background: #4f7cff;
+            border: none;
+            padding: 16px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 17px;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 8px 24px rgba(79, 124, 255, 0.25);
+            width: 100%;
+            margin-top: 12px;
+        }
+        .btn:hover:not(:disabled) { background: #3a68e8; transform: scale(1.01); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        .loader {
+            display: inline-block;
+            width: 22px;
+            height: 22px;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .result-area {
+            margin-top: 32px;
+            border-radius: 28px;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 20px;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed #33497a;
+            transition: 0.3s;
+        }
+        .result-area.has-image { border: 1px solid #3f5e9e; background: rgba(0, 0, 0, 0.15); }
+        .result-area img {
+            max-width: 100%;
+            max-height: 480px;
+            border-radius: 20px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+        }
+        .placeholder-text { color: #6d86b5; font-size: 15px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 20px 0; }
+        .error-msg {
+            background: #451e2e;
+            color: #ff9bb3;
+            padding: 14px 18px;
+            border-radius: 40px;
+            font-size: 14px;
+            border-left: 4px solid #ff5e7c;
+            width: 100%;
+            text-align: center;
+        }
+        .footer-note {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #4f6a99;
+            text-align: center;
+            border-top: 1px solid #1f2f50;
+            padding-top: 18px;
+        }
+        .footer-note strong { color: #8aa3e0; font-weight: 500; }
+        @media (max-width: 480px) { .card { padding: 24px 18px; } h1 { font-size: 22px; } }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#5f85ff" stroke-width="1.8">
+                <rect x="2" y="2" width="20" height="20" rx="4" />
+                <circle cx="8.5" cy="8.5" r="1.5" fill="#5f85ff" stroke="none" />
+                <path d="M21 15L16 10L5 21" stroke="#5f85ff" />
+            </svg>
+            DeepAI · Image Studio
+        </h1>
+        <div class="sub">⚡ generate any image from a prompt · powered by deepai.org</div>
+
+        <div class="input-group">
+            <label for="prompt">Prompt <span>describe your vision</span></label>
+            <textarea id="prompt" placeholder="e.g. a futuristic city with neon lights, cyberpunk, cinematic 4k">a hyperrealistic cat wearing a spacesuit on Mars, dramatic lighting</textarea>
+
+            <div class="row">
+                <label for="styleSelect">Style preset</label>
+                <select id="styleSelect">
+                    <option value="none">✨ none (standard)</option>
+                    <option value="3d">🎨 3D render</option>
+                    <option value="anime">🌸 anime</option>
+                    <option value="digital-art">🖌️ digital art</option>
+                    <option value="fantasy">🧙 fantasy</option>
+                    <option value="photorealistic" selected>📸 photorealistic</option>
+                    <option value="retro">📼 retro / vintage</option>
+                    <option value="scifi">🚀 sci-fi</option>
+                </select>
+            </div>
+
+            <button class="btn" id="generateBtn">
+                <span>✨ Generate image</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+
+        <div class="result-area" id="resultArea">
+            <div class="placeholder-text" id="placeholder">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#4f6a99" stroke-width="1.2">
+                    <rect x="2" y="2" width="20" height="20" rx="3" />
+                    <circle cx="9" cy="9" r="2" />
+                    <path d="M21 15l-5-5L5 21" />
+                </svg>
+                <span>your generated image will appear here</span>
+                <span style="font-size:12px; color:#3d5580;">try a prompt like "an astronaut riding a horse"</span>
+            </div>
+        </div>
+        <div class="footer-note">
+            <strong>🔑 API key loaded</strong> · your key <span style="font-family: monospace; background: #14203a; padding:2px 12px; border-radius:30px;">e95eb2ea-7534-483c-bca6-7fea06d8efc5</span>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const DEEPAI_API_KEY = 'e95eb2ea-7534-483c-bca6-7fea06d8efc5';
+            const promptInput = document.getElementById('prompt');
+            const styleSelect = document.getElementById('styleSelect');
+            const generateBtn = document.getElementById('generateBtn');
+            const resultArea = document.getElementById('resultArea');
+            const placeholder = document.getElementById('placeholder');
+
+            function displayResult(imageUrl, errorMsg = null) {
+                const existingImg = resultArea.querySelector('img');
+                const existingError = resultArea.querySelector('.error-msg');
+                if (existingImg) existingImg.remove();
+                if (existingError) existingError.remove();
+                if (placeholder) placeholder.style.display = 'none';
+
+                if (errorMsg) {
+                    const errorDiv = document.createElement('div');
+                    errorDiv.className = 'error-msg';
+                    errorDiv.textContent = '⚠️ ' + errorMsg;
+                    resultArea.appendChild(errorDiv);
+                    resultArea.classList.add('has-image');
+                    return;
+                }
+
+                if (imageUrl) {
+                    const img = document.createElement('img');
+                    img.src = imageUrl;
+                    img.alt = 'AI generated image';
+                    img.setAttribute('loading', 'lazy');
+                    img.onerror = () => {
+                        img.remove();
+                        displayResult(null, 'Image URL seems invalid. Please try again.');
+                    };
+                    resultArea.appendChild(img);
+                    resultArea.classList.add('has-image');
+                } else {
+                    if (placeholder) placeholder.style.display = 'flex';
+                    resultArea.classList.remove('has-image');
+                }
+            }
+
+            function setLoading(isLoading) {
+                if (isLoading) {
+                    generateBtn.disabled = true;
+                    generateBtn.innerHTML = `<span class="loader"></span> generating ...`;
+                } else {
+                    generateBtn.disabled = false;
+                    generateBtn.innerHTML = `<span>✨ Generate image</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h13M12 5l7 7-7 7"/></svg>`;
+                }
+            }
+
+            async function generateImage() {
+                const prompt = promptInput.value.trim();
+                if (!prompt) {
+                    displayResult(null, 'Please enter a prompt first.');
+                    return;
+                }
+
+                const style = styleSelect.value;
+
+                setLoading(true);
+                const existingImg = resultArea.querySelector('img');
+                const existingError = resultArea.querySelector('.error-msg');
+                if (existingImg) existingImg.remove();
+                if (existingError) existingError.remove();
+                if (placeholder) placeholder.style.display = 'none';
+
+                try {
+                    // ✅ CORRECTED: Use the "generate" endpoint with the "text2image" model
+                    const url = 'https://api.deepai.org/api/generate';
+
+                    const formData = new FormData();
+                    formData.append('text', prompt);
+                    formData.append('model', 'text2image');  // Specify the model explicitly
+                    
+                    // Style is not a standard parameter for this endpoint; we'll handle it differently
+                    // DeepAI's model-specific styles are usually set via the 'style' parameter for the fantasy model
+                    // For text2image, we'll omit style to avoid errors
+
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'api-key': DEEPAI_API_KEY,
+                        },
+                        body: formData,
+                    });
+
+                    console.log('Response status:', response.status);
+
+                    if (!response.ok) {
+                        let errorText = `API error ${response.status}`;
+                        try {
+                            const errData = await response.json();
+                            console.error('Error response:', errData);
+                            if (errData && errData.err) errorText = errData.err;
+                            else if (errData && errData.message) errorText = errData.message;
+                            else if (errData && errData.detail) errorText = errData.detail;
+                        } catch (_) { /* ignore */ }
+                        throw new Error(errorText);
+                    }
+
+                    const data = await response.json();
+                    console.log('API response:', data);
+
+                    // DeepAI response for generate endpoint: { id, output_url, ... }
+                    const imageUrl = data?.output_url || data?.output?.url || null;
+
+                    if (!imageUrl) {
+                        console.warn('Unexpected response structure:', data);
+                        throw new Error('No image URL in response. The API may have changed.');
+                    }
+
+                    displayResult(imageUrl, null);
+
+                } catch (error) {
+                    console.error('Generation error:', error);
+                    let userMsg = error.message || 'Something went wrong. Please try again.';
+                    if (userMsg.toLowerCase().includes('api key') || userMsg.toLowerCase().includes('unauthorized') || userMsg.toLowerCase().includes('403')) {
+                        userMsg = 'API key error. Please verify your DeepAI key is valid and has credits.';
+                    }
+                    if (userMsg.toLowerCase().includes('model not found')) {
+                        userMsg = 'Model "text2image" not found. The API endpoint may have changed. Please check DeepAI documentation.';
+                    }
+                    displayResult(null, userMsg);
+                } finally {
+                    setLoading(false);
+                }
+            }
+
+            generateBtn.addEventListener('click', generateImage);
+
+            promptInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+                    e.preventDefault();
+                    generateImage();
+                }
+            });
+
+            console.log('DeepAI key loaded (first 4 chars):', DEEPAI_API_KEY.slice(0, 4) + '...');
+        })();
+    </script>
+</body>
+</html>

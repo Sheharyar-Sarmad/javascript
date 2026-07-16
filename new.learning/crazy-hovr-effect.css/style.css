@@ -1,0 +1,73 @@
+
+
+
+
+
+
+
+*{
+padding: 0;
+    margin: 0;
+}
+body{
+    overflow-x: hidden;
+}
+
+body::-webkit-scrollbar{
+    display: none;
+}
+.list{
+    display: flex;
+align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transform-style: preserve-3d;
+    transform: perspective(1000px);
+    margin-top: 200px;
+}
+.item img{
+      height: 18vw;
+      width: 10vw;
+}
+.item {
+    filter: brightness(0.1);
+    transition: all .5s;
+}
+
+.item:hover{
+    filter: brightness(1);
+    transform: translateZ(200px);
+}
+
+.item:Hover + .item{
+    filter: brightness(0.6);
+    transform: translateZ(150px) rotateY(40deg);
+}
+
+.item:hover + * + *{
+    filter: brightness(0.5);
+    transform: translateZ(70px) rotate(0deg);
+}
+
+.item:hover + * + * + *{
+    filter: brightness(0.4);
+    transform: translateZ(30px) rotate(0deg);
+}
+
+
+.item:has(+ * :hover){
+    filter: brightness(0.6);
+    transform: translateZ(150px);
+}
+
+
+.item:has(+ * + * :hover){
+    filter: brightness(0.5);
+    transform: translateZ(70px);
+}
+
+
+.item:has(+ * + * + * :hover){
+    filter: brightness(0.4);
+    transform: translateX(30px);
+}

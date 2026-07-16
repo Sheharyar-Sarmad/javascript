@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Image Editor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section>
+      <!-- Left Panel -->
+      <div class="left">
+        <div class="top">
+          <label for="image-input" class="btn">
+            Choose File
+            <input type="file" hidden accept="image/*" id="image-input">
+          </label>
+          <button class="btn" id="reset-btn">Reset</button>
+          <button class="btn" id="download-btn">Download</button>
+        </div>
+
+        <!-- Filters -->
+        <div class="bottom">
+          <h3>Filters</h3>
+          <div class="filters">
+            <label>Brightness</label>
+            <input type="range" id="brightness" min="0" max="200" value="100">
+            <label>Contrast</label>
+            <input type="range" id="contrast" min="0" max="200" value="100">
+            <label>Saturation</label>
+            <input type="range" id="saturation" min="0" max="200" value="100">
+            <label>Grayscale</label>
+            <input type="range" id="grayscale" min="0" max="100" value="0">
+            <label>Invert</label>
+            <input type="range" id="invert" min="0" max="100" value="0">
+            <label>Sepia</label>
+            <input type="range" id="sepia" min="0" max="100" value="0">
+          </div>
+
+          <!-- Transform -->
+          <h3>Transform</h3>
+          <div class="transform">
+            <button class="btn" id="rotate-left">⟲ Rotate Left</button>
+            <button class="btn" id="rotate-right">⟳ Rotate Right</button>
+            <button class="btn" id="flip-horizontal">⇋ Flip H</button>
+            <button class="btn" id="flip-vertical">⇅ Flip V</button>
+          </div>
+
+          <!-- Brush Controls -->
+          <h3>Brush</h3>
+          <div class="brush-controls">
+            <label>Color</label>
+            <input type="color" id="brush-color" value="#ff0000">
+            <label>Size</label>
+            <input type="range" id="brush-size" min="1" max="50" value="5">
+            <label>Opacity</label>
+            <input type="range" id="brush-opacity" min="0.1" max="1" step="0.1" value="1">
+            <label>Shape</label>
+            <select id="brush-shape">
+              <option value="round">Round</option>
+              <option value="square">Square</option>
+            </select>
+            <button class="btn" id="clear-brush">Clear Drawing</button>
+          </div>
+
+          <!-- Undo / Redo -->
+          <h3>History</h3>
+          <div class="history-buttons">
+            <button class="btn" id="undo-btn">Undo</button>
+            <button class="btn" id="redo-btn">Redo</button>
+          </div>
+
+          <!-- Text Overlay -->
+          <h3>Text Overlay</h3>
+          <div class="text-controls">
+            <input type="text" id="text-input" placeholder="Enter text">
+            <label>Color</label>
+            <input type="color" id="text-color" value="#ffffff">
+            <label>Size</label>
+            <input type="number" id="text-size" min="10" max="200" value="30">
+            <label>Font</label>
+            <select id="text-font">
+              <option value="Arial">Arial</option>
+              <option value="Verdana">Verdana</option>
+              <option value="Times New Roman">Times New Roman</option>
+              <option value="Courier New">Courier New</option>
+              <option value="Georgia">Georgia</option>
+            </select>
+            <button class="btn" id="add-text-btn">Add Text</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel (Canvas) -->
+      <div class="right">
+        <canvas id="canvas"></canvas>
+        <p class="hint">Scroll to zoom, Alt + Drag to pan</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

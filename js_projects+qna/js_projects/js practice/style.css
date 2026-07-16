@@ -1,0 +1,152 @@
+/* --------------------
+   GLOBAL RESET
+-------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Poppins, sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #000428, #004e92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Floating animation for the calculator */
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+/* --------------------
+   CALCULATOR CONTAINER
+-------------------- */
+.calculator {
+  width: 360px;
+  padding: 25px;
+  border-radius: 30px;
+
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+
+  animation: float 5s ease-in-out infinite;
+}
+
+/* --------------------
+   DISPLAY
+-------------------- */
+
+/* Fade slide animation for numbers */
+@keyframes displayChange {
+  0% { opacity: 0; transform: translateY(5px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.display input {
+  width: 100%;
+  height: 90px;
+
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+
+  border-radius: 15px;
+  padding: 0 20px;
+
+  font-size: 2.6rem;
+  color: #fff;
+  text-align: right;
+
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.4);
+  margin-bottom: 22px;
+
+  animation: displayChange 0.3s ease;
+}
+
+/* --------------------
+   BUTTON GRID
+-------------------- */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+/* --------------------
+   BUTTON BASE STYLE
+-------------------- */
+
+/* Button glow animation */
+@keyframes glow {
+  0% { box-shadow: 0 0 10px rgba(255,255,255,0); }
+  50% { box-shadow: 0 0 18px rgba(255,255,255,0.5); }
+  100% { box-shadow: 0 0 10px rgba(255,255,255,0); }
+}
+
+.btn {
+  height: 65px;
+  font-size: 1.5rem;
+  border: none;
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  color: white;
+  cursor: pointer;
+
+  backdrop-filter: blur(10px);
+
+  transition: 0.2s;
+}
+
+/* Hover animation */
+.btn:hover {
+  transform: translateY(-4px) scale(1.03);
+}
+
+/* Press animation */
+.btn:active {
+  transform: scale(0.9);
+  background: rgba(255,255,255,0.3);
+}
+
+/* --------------------
+   SPECIAL BUTTONS
+-------------------- */
+
+/* GREY BUTTONS */
+.grey {
+  background: rgba(255, 255, 255, 0.35);
+  color: black;
+}
+
+/* OPERATOR BUTTONS WITH NEON PULSE */
+.orange {
+  background: rgba(255, 153, 0, 0.85);
+  color: #fff;
+  font-weight: bold;
+
+  animation: glow 2s infinite ease-in-out;
+}
+
+.orange:hover {
+  transform: translateY(-4px) scale(1.05);
+}
+
+/* ZERO BUTTON */
+.zero {
+  grid-column: span 2;
+}
+
+.display input::placeholder{
+    color: white;
+}

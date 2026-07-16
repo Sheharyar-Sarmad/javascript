@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Licence</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }        .wrapper {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        #userInput {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        #btn {
+            background-color: #007bff;
+            color: #ffffff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            box-sizing: border-box;
+            transition: background-color 0.3s ease;
+        }
+
+        #btn:hover {
+            background-color: #0056b3;
+        }
+
+        .results {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 20px;
+        }
+     .clear{
+        opacity: 0;
+        padding: 1vh 2vw;
+        background-color: red;
+        color: white;
+        border-radius: 8px;
+        border: none;
+     }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <input type="number" id="userInput">
+        <button id="btn">Submit</button>
+        <h1 class="results"></h1>
+        <button class="clear">Clear Remaining data</button>
+    </div>
+<script>
+     let userInput = document.querySelector("#userInput");
+let results = document.querySelector(".results");
+let btn = document.getElementById("btn");
+let clearBtn = document.querySelector(".clear");
+
+// Hide the clear button initially
+clearBtn.style.opacity = '0';
+
+// Event listener for the Submit button
+btn.addEventListener("click", function() {
+    let userAge = parseInt(userInput.value); 
+
+    if (isNaN(userAge) || userInput.value.trim() === '') { // Also check for empty string
+        results.innerHTML = "Please enter a valid number";
+        results.style.color = "red";
+    } else if (userAge < 18) {
+        results.innerHTML = "Your age is not enough to get a licence";
+        results.style.color = "red";
+    } else {
+        results.innerHTML = "You can drive a car";
+        results.style.color = "green";
+    }
+
+    // Show the clear button after a result is displayed
+    clearBtn.style.opacity = '1';
+});
+
+// Event listener for the Clear button (placed outside the first listener)
+clearBtn.addEventListener("click", function() {
+    // Clear all the data
+    userInput.value = ''; // Corrected spelling
+    results.innerHTML = '';
+    
+    // Hide the clear button again
+    clearBtn.style.opacity = '0';
+});
+
+</script>
+</body>
+</html>

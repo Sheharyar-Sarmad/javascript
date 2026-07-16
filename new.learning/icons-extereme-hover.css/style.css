@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=B612:ital,wght@0,400;0,700;1,400;1,700&family=Baloo+Bhaijaan+2:wght@400..800&family=Bebas+Neue&family=Cossette+Titre:wght@400;700&family=Dancing+Script:wght@400..700&family=Epunda+Sans:ital,wght@0,300..900;1,300..900&family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=IM+Fell+Great+Primer+SC&family=Jost:ital,wght@0,100..900;1,100..900&family=Martel+Sans:wght@200;300;400;600;700;800;900&family=Miniver&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Oswald:wght@200..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=SUSE+Mono:ital,wght@0,100..800;1,100..800&family=Share+Tech&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap');
+
+
+
+
+body{
+    display: grid;
+    place-items: centre;
+   background-color: #ebeb;
+}
+
+
+*{
+    margin: 0;padding: 0;font-family: "poppins";
+}
+
+.social-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    gap: 20px;
+}
+
+i{
+    font-size: 32px;
+
+}
+
+
+a{
+    color: black;
+    text-decoration: none;
+    background-color: white;
+    padding: 1em;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    display: grid;
+    place-items: centre;
+    box-shadow: 0 5px 10px,rgba(0,0,0,0.5);
+transition: all 0.5s;}
+
+
+
+a::before{
+    content: attr(data-social);
+    padding: 0.5em 1em;
+    /* display: flex; */
+    display: none;
+    gap: 20px;
+    margin-left: -1rem;
+    margin-right: 2.5rem;
+    /* margin-top: -50px; */
+    background: black;
+    color: white;
+    text-decoration: none;
+    position: absolute;
+        box-shadow: 0 5px 10px,rgba(0,0,0,0.5);
+        transform: translateY(-30px) rotate(40deg);
+        border-radius:100px;
+        background-color: var(--accent-color)
+        ;
+        transition:  400ms cubic-bezier(.42,0,.44,1.68);
+}
+
+
+.social-container a:hover{
+ 
+    background-color: var(--accent-color);
+  color: white;
+}
+
+
+.social-container a::after{
+    height: 0;
+    content: '';
+    width: 0;
+position: absolute;
+margin-top: -25px;
+margin-left: 10px;
+  transform: translateY(-30px) rotate(40deg);
+border-left: 8px solid transparent;
+border-right: 8px solid transparent;
+border-top: 10px solid var(--accent-color);
+display: none;
+/* bottom: 90px; */
+transition: 300ms cubic-bezier(.42,0,.44,1.68);
+}
+
+.social-container a:hover::before{
+    transform: translateY(-65px) rotate(0);
+    opacity: 1;
+    display: block;
+}
+
+.social-container a:hover::after{
+    display: block;
+      transform: translateY(-00px) rotate(0);
+      margin-bottom: 25px;
+}
+
+
+
+
+
+/* Container to hold the border and content */
+.rainbow-border-box {
+  position: relative; /* Establish a stacking context for pseudo-element */
+  width: 300px;
+  height: 150px;
+  border-radius: 10px;
+  padding: 2px; /* Adjust padding to control border thickness */
+  overflow: hidden; /* Hide the parts of the gradient that overflow */
+}
+
+/* Pseudo-element for the animated gradient border */
+.rainbow-border-box::before {
+  content: '';
+  position: absolute;
+  inset: 0; /* Cover the entire container */
+  background: conic-gradient(
+    red 0deg,
+    orange 45deg,
+    yellow 90deg,
+    green 135deg,
+    blue 180deg,
+    indigo 225deg,
+    violet 270deg,
+    red 360deg
+  );
+  z-index: -1; /* Place the pseudo-element behind the content */
+  transition: transform 0.5s ease-in-out; /* Add a smooth transition */
+  transform: rotate(0deg); /* Initial state */
+}
+
+/* The actual content of the box */
+.content {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background-color: white; /* Hide the pseudo-element's background inside */
+  border-radius: inherit; /* Inherit rounded corners from the container */
+  font-family: sans-serif;
+  font-size: 1.5rem;
+  color: #333;
+  transition: background-color 0.5s ease-in-out; /* Transition the background color */
+}
+
+/* Start the infinite animation on hover */
+/* .rainbow-border-box:hover::before {
+  animation: rotate-rainbow 3s linear infinite;
+} */
+
+/* Optional: Make the content background transparent on hover */
+.rainbow-border-box:hover .content {
+  background-color: transparent;
+  color: white;
+}
+
+/* Keyframes for the rotation animation */
+@keyframes rotate-rainbow {
+  to {
+    transform: rotate(360deg);
+  }
+}

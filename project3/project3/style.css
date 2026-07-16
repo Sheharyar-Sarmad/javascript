@@ -1,0 +1,811 @@
+
+@import url('https://fonts.googleapis.com/css2?family=B612:ital,wght@0,400;0,700;1,400;1,700&family=Baloo+Bhaijaan+2:wght@400..800&family=Bebas+Neue&family=Dancing+Script:wght@400..700&family=Epunda+Sans:ital,wght@0,300..900;1,300..900&family=IM+Fell+Great+Primer+SC&family=Martel+Sans:wght@200;300;400;600;700;800;900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Oswald:wght@200..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+
+
+
+
+
+      /* ye nav bar aur img ki styling hai */
+.img{
+  animation-name: shine;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+
+}
+
+.img img{
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+}
+
+/* Keyframes for the animation */
+@keyframes shine {
+  0% {
+    left: -150%;
+    opacity: 0.8;
+  }
+  100% {
+    left: 150%; /* Move the shine across the button */
+    opacity: 0;
+  }
+}
+
+
+@keyframes shake {
+  10%, 90% {
+    transform: translate3d(-1px, 0, 0);
+  }
+  20%, 80% {
+    transform: translate3d(2px, 0, 0);
+  }
+  30%, 50%, 70% {
+    transform: translate3d(-4px, 0, 0);
+  }
+  40%, 60% {
+    transform: translate3d(4px, 0, 0);
+  }
+}
+  .main{
+ 
+ 
+    position: relative;
+
+    bottom: 700px;
+  }
+
+ nav .navbar{
+    display: flex;
+    margin-inline: auto;
+}
+
+.navbar ul{
+  
+    padding-top: 10px;
+}
+
+.navbar ul a{
+    text-decoration: none;
+     gap: 25px;
+       color: rgb(186, 174, 174);
+    padding: 20px;
+    font-weight: 300;
+
+    }
+
+    .navbar ul a:hover{
+        color: ghostwhite;
+    }
+.navbar h1{
+
+
+
+    color: white; 
+    font-family: "poppins";
+
+}
+
+.navbar{
+    margin-top: 40px;
+ 
+}
+
+nav{
+     margin-left: 150px;
+    margin-left: 150px;
+}
+
+
+.navbar ul{
+    margin-left: 250px;
+   
+    font-family: "poppins";
+}
+
+
+
+.line{
+    margin-left: 150px;
+    margin-right: 150px;
+    height: 1px;
+    background-color: rgb(204, 197, 197);
+    width: 70%;
+    padding-top: 0px;
+    margin-top: 30px;
+}
+
+
+.navbar i{
+    color: white;
+    margin-left: 150px;
+    font-size: 20px;
+   color: rgb(186, 174, 174);
+  
+}
+
+.navbar i:hover{
+    color: white;
+}
+
+.heading{
+    font-family: "poppins";
+    margin-left: 150px;
+    margin-top: 70px;
+     animation-name: navani;
+    animation-duration: 2s;
+    animation-iteration-count: 1;
+    position: relative;
+    animation-direction: initial;
+}
+.heading p{
+   color: rgb(186, 174, 174);
+    letter-spacing: 8px;
+    font-weight: 300;
+   font-size: 0.70em,;
+}
+
+.heading p:hover{
+    color: white;
+}
+
+.heading h1{
+    font-size: 3rem;
+    font-weight: 800;
+    color: white;
+    line-height: 40px;
+    padding-top: 20px;
+}
+
+.heading .p{
+    line-height: 25px;
+ 
+    font-weight: 300;
+    padding-top: 35px;
+      color: rgb(186, 174, 174);
+    letter-spacing: 0px;
+
+}
+
+.heading .p:hover{
+    color: white;
+}
+
+
+
+.heading button{
+    background-color: rgb(233, 138, 91);
+     padding: 25px;
+     padding-top: 10px;
+     padding-bottom: 10px;
+     color: white;
+     font-weight: 600;
+     margin-top: 30px;
+     border:none ;
+}
+.heading button:hover{
+    background-color: aqua;
+    color: black;
+}
+
+
+.navbar{
+    animation-name: navani;
+    animation-duration: 2s;
+    animation-iteration-count: 1;
+    position: relative;
+    animation-direction: normal;
+   
+}
+
+@keyframes navani {
+    to{
+        top: 0;
+        left: 0;
+    }
+    from{
+        top: 0;
+        left: 1200px;
+        /* transform: translateX(-50%); */
+        
+        
+    }
+    
+}
+
+
+.line{
+     animation-name: navani;
+    animation-duration: 2s;
+    animation-iteration-count: 1;
+    position: relative;
+    animation-direction: initial;
+}
+
+
+   /* phlay sec ki styling hogyi hai ab doosre ki karni hai/ */
+
+
+
+
+
+   .two{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    margin-top: -300px;    
+    padding-left: 150px;
+   
+   
+   }
+
+
+   .two img{
+    position: relative;
+    top: 50px;
+    left: 30px;
+   }
+
+
+   .back{
+box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+     
+    height: 200px;
+    width: 300px;
+    border-radius: 10px;
+    margin-top: -145px;
+ 
+   }
+
+   .mushkil{
+    margin-top: -40px;
+    
+   }
+   .back{
+    
+    margin-left: 25x;
+text-align: center;
+display: flex;
+justify-content: center;
+align-items: center;
+font-family: "poppins";
+flex-direction: column;
+padding-top: 50px;
+   }
+
+   .back a{
+        color: gray;
+
+    text-decoration: none;
+    padding-bottom: 50px;
+
+   }
+
+
+.five{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+}
+
+   .five{
+    margin-left: 250px;
+    margin-right: 200px;
+    margin-top: 200px;
+      
+   /*
+* Created with https://www.css-gradient.com
+* Gradient link: https://www.css-gradient.com/?c1=ed8108&c2=d1774e&gt=l&gd=dtl
+*/
+background: #ED8108;
+background: linear-gradient(135deg, #ED8108, #D1774E);
+    height: 500px;
+    border-radius: 8px;
+   width: 1000px;
+   
+   }
+
+
+
+   .five img{
+position: relative
+;
+bottom: 110px;
+   }
+
+
+
+   .threehead{
+    padding-top: 100px;
+    padding-left: 30px;
+    display: flex;
+    flex-direction: column;
+   }
+   
+   .threehead h1{
+    color: white;
+    font-family: "poppins";
+    font-weight: 600;
+    padding-bottom: 25px;
+    font-size: 2rem;
+}
+
+
+ .threehead p{
+    color: rgb(243, 236, 236);
+    font-size: 1em;
+    font-family: "poppins";
+    line-height: 25px;
+ }
+
+
+
+  .threehead button{
+    padding: 15px 35px;
+
+    color: white;
+    font-weight: 600;
+    font-family: "poppins";
+     background-color: black;
+     transition: 0.3s;
+     border: none;
+     border-radius: 3px;
+     margin-top: 40px;
+
+  }
+
+
+  .threehead button:hover{
+    background-color: aliceblue;
+    color: black;
+    padding: 20px 50px;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+
+  }
+
+
+
+  .imgspeaker{
+    margin: 50px;
+   margin-left: 150px;
+   margin-right: 150px;
+
+  }
+
+
+  .imgspeaker img{
+    border-radius: 8px;
+
+  }
+
+  .imgspeakercontent{
+    margin-top: -180px;
+    margin-left: 50px;
+  }
+
+  .imgspeakercontent h1{
+    font-family: "poppins";
+    font-size: 2rem;
+    font-weight: 500;padding-bottom: 10px;
+  }
+
+  .imgspeaker button{
+   padding: 15px 35px;
+    color: black;
+    font-weight: 600;
+    font-family: "poppins";
+     background-color: transparent;
+    
+     border:none;
+     border-radius: 3px;
+     margin-top: 40px;
+     border:1px solid black ;
+     margin-top: -7px;
+  }
+
+  .imgspeaker  button:hover{
+    background-color: aliceblue;
+    padding: 20px 40px;
+
+  }
+
+  .imgspeaker a button:hover{
+    background-color: aliceblue;
+    padding: 20px 40px;
+
+  }
+
+  .lastimg{
+    margin-top: 50px;
+  
+   color: black;
+   display: grid;
+   grid-template-columns: repeat(2,1fr);
+  
+  }
+
+  .lastimg img{
+    margin-left: 150px;
+    margin-top: 100px;
+    border-radius: 8px;
+    height: 400px;
+    width: 590px;
+
+  }
+
+
+
+  .img-content{
+     border-radius: 8px;
+    height: 400px;
+    width: 590px;
+    margin-left: 30px;
+    background-color: rgb(241, 238, 238);
+      margin-top: 100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+  }
+
+
+
+  .img-content h1{
+    color: black;
+    font-size: 1.50rem;
+    font-weight: 600;
+    font-family: "poppins";
+    padding-left: -30px;
+   padding-bottom: 30px;
+  }
+
+  .img-content button{
+     color: black;
+    font-size: 1rem;
+    font-weight: 500;
+   padding: 15px 25px;
+    font-family: "poppins";
+    padding-left: -30px;
+    text-align: left;
+     background-color: aliceblue;
+     transition: all;
+
+  }
+
+  .img-content button:hover{
+    background-color: black;
+    padding: 20px 50px;
+    color: white;
+
+  }
+  .last1{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    margin-left: 145px;
+    margin-top: 100px;
+    
+  }
+
+ .last{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+ }
+
+
+
+
+
+
+  .last1 h1{
+    color: black;
+    font-family: "Poppins";
+    font-weight: 500;
+    font-size: 2em;
+    line-height: 30px;
+    text-align: left;
+  }
+
+
+  .last p{
+    color: black;
+    font-size: 0.9em;
+    font-weight: 300;
+    font-family: "poppins";
+    padding-top: 20px;
+  }
+
+  .last1-img img{
+    height: 450px;
+   border-radius:8px ;
+   
+    width: 500px;
+  }
+
+
+  footer{
+    height: 350px;
+    margin-top: 100px;
+   
+    background-color: rgb(54, 52, 52);
+  }
+
+
+
+
+
+
+
+
+  
+ nav .navbar{
+    display: flex;
+    margin-inline: auto;
+}
+
+.navbar ul{
+  
+    padding-top: 10px;
+}
+
+.navbar ul a{
+    text-decoration: none;
+     gap: 25px;
+       color: rgb(186, 174, 174);
+    padding: 20px;
+    font-weight: 300;
+
+    }
+
+    .navbar ul a:hover{
+        color: ghostwhite;
+    }
+.navbar h1{
+
+
+
+    color: white; 
+    font-family: "poppins";
+
+}
+
+.navbar{
+    margin-top: 40px;
+ 
+}
+
+nav{
+     margin-left: 150px;
+    margin-left: 150px;
+}
+
+
+.navbar ul{
+    margin-left: 250px;
+   
+    font-family: "poppins";
+}
+
+
+
+.line{
+    margin-left: 150px;
+    margin-right: 150px;
+    height: 1px;
+    background-color: rgb(204, 197, 197);
+    width: 70%;
+    padding-top: 0px;
+    margin-top: 30px;
+}
+
+
+.navbar i{
+    color: white;
+    margin-left: 150px;
+    font-size: 20px;
+   color: rgb(186, 174, 174);
+  
+}
+
+.navbar i:hover{
+    color: white;
+}
+
+
+.last3 p{
+    padding-top:30px ;
+     color: white;
+     font-family: "poppins";
+    padding-left: -60px;
+    font-style: 0.75em;
+    font-weight: 300;
+}
+
+
+.last3{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+}
+
+
+.freasked{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  
+  
+}
+
+.fre1{
+  text-align: center;
+  font-family: "poppins";
+  margin: 35px;
+  margin-left: 500px;
+  margin-right: 500px;
+  background-color: orange;
+  color: white;
+  transition: 0.2s;
+  height: 50px;
+    display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fre1:hover{
+  transition-timing-function: ease-in;
+  padding: 14px 30px;
+
+}
+
+.head{
+  font-size: 2.50rem;
+  font-weight: 400;
+  font-family: "poppins";
+  text-align: center;
+  margin: 50px;
+}
+
+.HEAD{
+  font-family: "poppins";
+  text-align: center;
+}
+.review{
+  margin-top: 50px;
+    font-size: 0.75rem;
+  font-weight: 400;
+  font-family: "poppins";
+  text-align: center;
+  margin: 50px;
+}
+
+.r1{
+  padding: 10px 20px;
+  border: 2px solid black;
+  border-radius: 4px;
+  margin-bottom: 35px;
+  margin: 25px ;
+  background-color: aliceblue;
+  margin-left: 350px;
+  margin-right: 350px;
+
+}
+.r1:hover{
+  box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px
+}
+/* animatio hain ye */
+
+
+
+
+.animation {
+
+   display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+  margin-top: -500px;
+  
+   animation-name: shine-sweep;
+   animation-name: aura-pulse;
+   animation-duration: 2s;
+   animation-iteration-count: infinite;
+   
+}
+
+
+
+.animation img {
+  border-radius: 6px;
+padding-bottom: 300px;
+  animation-name: pulse-effect;
+  animation-duration: 2s; /* Duration of one animation cycle */
+  animation-iteration-count: infinite; /* Repeats indefinitely */
+  animation-timing-function: ease-in-out; /* Slow start and end */
+}
+
+.animation {
+  animation: slide-in-bottom 1s ease-out forwards; /* Runs once and stays at final state */
+
+}
+
+
+
+
+
+
+
+
+
+@keyframes pulse-effect {
+  0% {
+    transform: scale(0.5); /* Original size */
+  }
+  50% {
+    transform: scale(0.5); /* Slightly larger */
+  }
+  100% {
+    transform: scale(0.3); /* Back to original size */
+  }
+}
+
+
+
+@keyframes slide-in-bottom {
+  0% {
+    transform: translateY(50px); /* Start slightly below */
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(1); /* End at original position */
+    opacity: 1;
+  }
+}
+
+
+
+.againlast{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+}
+
+
+
+.againlast img {
+margin-bottom: 250px;
+  animation-name: moving;
+  animation-duration: 4s;
+  animation-iteration-count: infinite;
+  border-radius: 8px;
+  margin-left: -100px;
+}
+
+.againlast h1{
+  text-align: center;
+margin-left: -150px;
+  margin-bottom: 150px;
+  margin-right: 150px;
+  font-family: "poppins";
+  color: orange;
+  letter-spacing: 5px;
+  font-weight: 500;
+}
+
+     @keyframes moving {
+        0%{
+            transform: translateX(0%);
+        }
+        33%{
+            transform: translateY(100%);
+        }
+        66%{
+            transform: translateX(100%) translateY(100%);
+        }
+        100%{
+            transform: translateX(100%);
+        }
+     }

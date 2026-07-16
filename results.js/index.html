@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result Card</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="result-card">
+        <h1>Student Result Card</h1>
+        <div class="student-info">
+            <label for="student-name">Student Name:</label>
+            <input type="text" id="student-name" placeholder="Enter student name">
+            <label for="roll-number">Roll Number:</label>
+            <input type="text" id="roll-number" placeholder="Enter roll number">
+        </div>
+
+        <table class="marks-table">
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Marks (out of 100)</th>
+                    <th>Grade</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text" value="Math"></td>
+                    <td><input type="number" class="marks-input" min="0" max="100" data-subject="Math"></td>
+                    <td class="grade-output" id="grade-Math"></td>
+                </tr>
+                <tr>
+                    <td><input type="text" value="Science"></td>
+                    <td><input type="number" class="marks-input" min="0" max="100" data-subject="Science"></td>
+                    <td class="grade-output" id="grade-Science"></td>
+                </tr>
+                <tr>
+                    <td><input type="text" value="English"></td>
+                    <td><input type="number" class="marks-input" min="0" max="100" data-subject="English"></td>
+                    <td class="grade-output" id="grade-English"></td>
+                </tr>
+                <tr>
+                    <td><input type="text" value="History"></td>
+                    <td><input type="number" class="marks-input" min="0" max="100" data-subject="History"></td>
+                    <td class="grade-output" id="grade-History"></td>
+                </tr>
+                <tr>
+                    <td><input type="text" value="Computer Science"></td>
+                    <td><input type="number" class="marks-input" min="0" max="100" data-subject="Computer Science"></td>
+                    <td class="grade-output" id="grade-Computer Science"></td>
+                </tr>
+                <tr>
+                    <td><input type="text" value="Art"></td>
+                    <td><input type="number" class="marks-input" min="0" max="100" data-subject="Art"></td>
+                    <td class="grade-output" id="grade-Art"></td>
+                </tr>
+                <tr>
+                    <td><input type="text" value="Physical Education"></td>
+                    <td><input type="number" class="marks-input" min="0" max="100" data-subject="Physical Education"></td>
+                    <td class="grade-output" id="grade-Physical Education"></td>
+                </tr>
+                <tr>
+                    <td><input type="text" value="Geography"></td>
+                    <td><input type="number" class="marks-input" min="0" max="100" data-subject="Geography"></td>
+                    <td class="grade-output" id="grade-Geography"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="summary">
+            <div>
+                <strong>Total Marks:</strong> <span id="total-marks">0</span> / 800
+            </div>
+            <div>
+                <strong>Percentage:</strong> <span id="percentage">0.00%</span>
+            </div>
+            <div>
+                <strong>Overall Grade:</strong> <span id="overall-grade">N/A</span>
+            </div>
+            <div>
+                <strong>Status:</strong> <span id="pass-fail">N/A</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traffic Light Car</title>
+<style>
+  .main {
+    position: relative;
+    width: 500px;
+    height: 300px;
+    background: #222;
+    margin: 50px auto;
+    border-radius: 10px;
+    padding: 20px;
+    overflow: hidden;
+  }
+
+  .car {
+    position: absolute;
+    width: 50px;
+    height: 30px;
+    background: blue;
+    bottom: 20px;
+    left: 0;
+    transition: left 0.1s linear; 
+  }
+
+  .light {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #444;
+    margin: 10px auto;
+  }
+
+  .red.active { background: red; }
+  .yellow.active { background: yellow; }
+  .green.active { background: green; }
+</style>
+</head>
+<body>
+<div class="main">
+  <div class="car"></div>
+  <div class="red light red"></div>
+  <div class="yellow light yellow"></div>
+  <div class="green light green"></div>
+</div>
+
+<script>
+const car = document.querySelector(".car");
+const red = document.querySelector(".red");
+const yellow = document.querySelector(".yellow");
+const green = document.querySelector(".green");
+
+let state = "red"; 
+let carPosition = 0; 
+let carInterval;
+
+function trafficCycle() {
+    red.classList.remove("active");
+    yellow.classList.remove("active");
+    green.classList.remove("active");
+
+    if(state === "red") {
+        red.classList.add("active");
+        stopCar();
+        state = "green";
+    } 
+    else if(state === "green") {
+        green.classList.add("active");
+        startCar();
+        state = "yellow";
+    } 
+    else {
+        yellow.classList.add("active");
+        stopCar();
+        state = "red";
+    }
+}
+
+// Function to move the car
+function startCar() {
+    if(carInterval) clearInterval(carInterval);
+    carInterval = setInterval(() => {
+        if(carPosition < 450) { // stops near the end
+            carPosition += 5;
+            car.style.left = carPosition + "px";
+        }
+    }, 50); // speed control
+}
+
+// Stop the car
+function stopCar() {
+    clearInterval(carInterval);
+    carInterval = null;
+}
+
+trafficCycle(); // initial call
+setInterval(trafficCycle, 3000); // change light every 3s
+</script>
+</body>
+</html>

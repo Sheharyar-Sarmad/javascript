@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery Calculator</title>
+</head>
+<body>
+   <input type="number" id="Meat" placeholder="Enter Meat Quantity">
+   <input type="number" id="Eggs" placeholder="Enter Eggs Quantity">
+   <input type="number" id="Milk" placeholder="Enter Milk Quantity">
+   <button id="btn">See Total</button>
+   <button id="reset">Reset</button>
+
+<script>
+let meat = document.getElementById("Meat");
+let eggs = document.getElementById("Eggs");
+let milk = document.getElementById("Milk");
+
+let meatPrice = 1500;
+let eggsPrice = 30;
+let milkPrice = 200; 
+
+let button = document.getElementById("btn");
+let reset = document.getElementById("reset");
+
+// See Total Button
+button.addEventListener("click", function(){
+    let meatQty = Number(meat.value);
+    let eggsQty = Number(eggs.value);
+    let milkQty = Number(milk.value);
+
+    let meatTotal = meatQty * meatPrice;
+    let eggsTotal = eggsQty * eggsPrice;
+    let milkTotal = milkQty * milkPrice;
+
+    let total = meatTotal + eggsTotal + milkTotal;
+
+    console.log("Total Cost:", total);
+    alert("Total Cost: " + total + " PKR");
+});
+
+// Reset Button
+reset.addEventListener("click", function(){
+    meat.value = '';
+    eggs.value = '';
+    milk.value = '';
+});
+</script>
+
+
+
+</body>
+</html>

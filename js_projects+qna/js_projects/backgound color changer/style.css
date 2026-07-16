@@ -1,0 +1,68 @@
+/* Universal styles for the entire page */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff; /* Default white background */
+    color: #000000; /* Default text color */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    transition: background-color 0.5s ease; /* Smooth transition for background changes */
+}
+
+/* Container for the main content */
+#main {
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.7); /* Slightly transparent white container */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Styling for the main heading */
+h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+/* Styling for the subheading */
+h2 {
+    font-size: 1.2em;
+    font-weight: normal;
+    color: #555;
+}
+
+/* Styling for the color buttons */
+.button {
+    display: inline-block;
+    width: 20vw;
+    height: 40vh;
+    border: 2px solid #000;
+    border-radius: 1%;
+    margin: 0 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease; /* Smooth transition for hover effect */
+}
+
+/* Hover effect for buttons */
+.button:hover {
+    transform: scale(1.1);
+}
+
+/* Specific colors for each button */
+#gray {
+    background-color: #808080;
+}
+
+#white {
+    background-color: #ffffff;
+}
+
+#yellow {
+    background-color: #ffff00;
+}
+
+#blue {
+    background-color: #0000ff;
+}

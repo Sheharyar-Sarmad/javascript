@@ -1,0 +1,43 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Outfit", sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+:root{
+    /* BACKGROUND COLORS */
+    --bg-primary-color: #0c0c0c;
+
+    /* TEXT COLORS */
+    --text-primary-color: #f0f0f0;
+
+    /* SPACING */ 
+}
+
+html{
+    background-color: var(--bg-primary-color);
+    color: var(--text-primary-color);
+}
+
+main,section {
+    width: 100%;
+    height: 100%;
+}
+
+section {
+    padding: 5vw ;
+}
+
+section .infos {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}

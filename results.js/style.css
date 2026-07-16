@@ -1,0 +1,121 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #eef1f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.result-card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    width: 100%;
+    max-width: 800px;
+    box-sizing: border-box;
+}
+
+.result-card h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.student-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.student-info label {
+    font-weight: bold;
+    color: #555;
+}
+
+.student-info input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.marks-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 25px;
+}
+
+.marks-table th, .marks-table td {
+    border: 1px solid #e0e0e0;
+    padding: 12px;
+    text-align: left;
+}
+
+.marks-table th {
+    background-color: #f5f5f5;
+    font-weight: bold;
+    color: #444;
+}
+
+.marks-table td input[type="number"],
+.marks-table td input[type="text"] {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+    border: none;
+    background-color: transparent;
+}
+
+.marks-table .grade-output {
+    font-weight: bold;
+}
+
+.summary {
+    background-color: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 5px;
+    padding: 20px;
+    line-height: 1.8;
+}
+
+.summary div {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+#overall-grade {
+    font-size: 1.2em;
+}
+
+#pass-fail {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+/* Grade colors */
+.grade-Aplus { color: #28a745; }
+.grade-A { color: #218838; }
+.grade-Bplus { color: #17a2b8; }
+.grade-B { color: #138496; }
+.grade-Cplus { color: #ffc107; }
+.grade-C { color: #e0a800; }
+.grade-D { color: #fd7e14; }
+.grade-F { color: #dc3545; }
+.pass { color: #28a745; }
+.fail { color: #dc3545; }
+
+@media (max-width: 600px) {
+    .result-card {
+        padding: 20px;
+    }
+    .student-info {
+        flex-direction: column;
+    }
+}

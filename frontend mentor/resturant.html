@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Maison Soleil · booking confirmed</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f5efe8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Inter', 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      padding: 2rem 1rem;
+      color: #1e1712;
+    }
+
+    .card {
+      max-width: 880px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 2.8rem;
+      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.06), 0 8px 24px -8px rgba(0, 0, 0, 0.02);
+      padding: 2.6rem 2.8rem;
+      transition: padding 0.2s;
+    }
+
+    /* ----- top bar ----- */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #e3d7cb;
+      padding-bottom: 1.2rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand h1 {
+      font-size: 2.2rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #1e1712;
+      font-family: 'Times New Roman', 'Georgia', serif;
+      line-height: 1.1;
+    }
+
+    .brand .sub-head {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #6b5b4a;
+      margin-top: 0.1rem;
+    }
+
+    .right-greeting {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.3rem;
+    }
+
+    .welcome {
+      background: #f0e8df;
+      padding: 0.25rem 1.4rem;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      font-weight: 450;
+      color: #2e241d;
+      white-space: nowrap;
+    }
+
+    .action-links {
+      display: flex;
+      gap: 1.2rem;
+      font-size: 0.75rem;
+      font-weight: 450;
+      color: #4d3d2e;
+      margin-top: 0.2rem;
+    }
+
+    .action-links span {
+      cursor: default;
+      border-bottom: 1px dashed #cbb9a7;
+      padding-bottom: 0.1rem;
+    }
+
+    .action-links i {
+      margin-right: 4px;
+      color: #8b7763;
+    }
+
+    /* ----- grid ----- */
+    .grid-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem 2.2rem;
+      margin: 1.5rem 0 1.8rem;
+    }
+
+    @media (max-width: 720px) {
+      .card {
+        padding: 1.8rem 1.5rem;
+        border-radius: 2rem;
+      }
+      .grid-two {
+        grid-template-columns: 1fr;
+        gap: 1.8rem;
+      }
+      .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+      }
+      .right-greeting {
+        align-items: flex-start;
+        width: 100%;
+      }
+      .action-links {
+        flex-wrap: wrap;
+        gap: 0.6rem 1.2rem;
+      }
+      .brand h1 {
+        font-size: 1.9rem;
+      }
+    }
+
+    @media (max-width: 450px) {
+      .card {
+        padding: 1.2rem 1rem;
+        border-radius: 1.5rem;
+      }
+      .welcome {
+        font-size: 0.85rem;
+        padding: 0.2rem 1rem;
+        white-space: normal;
+      }
+    }
+
+    /* ----- left column cards ----- */
+    .alcohol-card {
+      background: #fcf8f3;
+      border-radius: 2rem;
+      padding: 1.5rem 1.6rem 1.2rem;
+      border: 1px solid #ede4d9;
+      margin-bottom: 1.2rem;
+    }
+
+    .alcohol-card .label {
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #7c6a57;
+      margin-bottom: 0.5rem;
+    }
+
+    .alcohol-card p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #2a201b;
+    }
+
+    .alcohol-card .host {
+      font-weight: 600;
+      color: #1e1712;
+    }
+
+    .alcohol-card .host i {
+      color: #b09077;
+      margin: 0 2px;
+    }
+
+    .room-block {
+      background: #fcf8f3;
+      border-radius: 2rem;
+      padding: 1.2rem 1.6rem;
+      border: 1px solid #ede4d9;
+      margin-bottom: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .room-block .room-label {
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #1e1712;
+    }
+
+    .room-block .room-name {
+      background: #e7ddd2;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .check-block {
+      background: #fcf8f3;
+      border-radius: 2rem;
+      padding: 1.2rem 1.6rem;
+      border: 1px solid #ede4d9;
+    }
+
+    .check-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.3rem 0.8rem;
+    }
+
+    .check-item .day {
+      font-weight: 500;
+      font-size: 0.75rem;
+      color: #5b4a39;
+      letter-spacing: 0.3px;
+    }
+
+    .check-item .date {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .check-item .time {
+      font-size: 0.75rem;
+      color: #5f4e3c;
+    }
+
+    .price-line {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 0.6rem;
+      font-weight: 600;
+      font-size: 1.05rem;
+      border-top: 1px dashed #dacfc2;
+      padding-top: 0.6rem;
+    }
+
+    /* ----- right column: host + totals + wifi / breakfast ----- */
+    .host-card {
+      background: #fcf8f3;
+      border-radius: 2rem;
+      padding: 1.2rem 1.6rem;
+      border: 1px solid #ede4d9;
+      margin-bottom: 1.2rem;
+    }
+
+    .host-card .host-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #7c6a57;
+    }
+
+    .host-card .breakfast-line {
+      font-weight: 500;
+      font-size: 1rem;
+      margin: 0.2rem 0 0.3rem;
+    }
+
+    .totals-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-top: 0.2rem;
+    }
+
+    .totals-grid .left {
+      color: #3a2e24;
+    }
+
+    .totals-grid .right {
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .total-paid {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 1.1rem;
+      border-top: 1px solid #dacfc2;
+      margin-top: 0.5rem;
+      padding-top: 0.6rem;
+    }
+
+    .paid-meta {
+      font-size: 0.7rem;
+      color: #6f5e4c;
+      margin-top: 0.2rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .arrival-badge {
+      background: #e7ddd2;
+      padding: 0.1rem 1rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+
+    /* details: checkin / wifi / breakfast */
+    .info-detail {
+      margin-top: 1.2rem;
+      border-top: 1px solid #e3d7cb;
+      padding-top: 1rem;
+    }
+
+    .info-detail .title {
+      font-weight: 500;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #1e1712;
+    }
+
+    .info-detail .title .badge {
+      font-weight: 400;
+      font-size: 0.7rem;
+      background: #e7ddd2;
+      padding: 0 0.7rem;
+      border-radius: 30px;
+    }
+
+    .info-detail .sub {
+      font-size: 0.85rem;
+      color: #4d3d2e;
+      line-height: 1.4;
+      margin-top: 0.1rem;
+    }
+
+    .wifi-box {
+      background: #f2ece4;
+      border-radius: 1.2rem;
+      padding: 0.7rem 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .wifi-box .network {
+      font-weight: 500;
+    }
+
+    .wifi-box .pass-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .wifi-box .password {
+      background: white;
+      padding: 0.15rem 1rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      letter-spacing: 0.3px;
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid #c6b5a2;
+      padding: 0.1rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #3d3227;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .copy-btn:hover {
+      background: #d8ccbf;
+    }
+
+    .breakfast-note {
+      font-size: 0.8rem;
+      color: #5f4e3c;
+      margin-top: 0.3rem;
+    }
+
+    /* footer */
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 2.2rem;
+      border-top: 1px solid #e3d7cb;
+      padding-top: 1.2rem;
+      font-size: 0.8rem;
+      color: #4d3d2e;
+      gap: 0.8rem 1rem;
+    }
+
+    .weather {
+      background: #eae1d7;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 450;
+    }
+
+    .weather i {
+      margin-right: 4px;
+      color: #b68f6e;
+    }
+
+    .fat-block {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 450;
+    }
+
+    .fat-block span {
+      background: #eae1d7;
+      padding: 0.1rem 1rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+    }
+
+    @media (max-width: 500px) {
+      .footer-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .check-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .room-block {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+      }
+      .wifi-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .host-card .totals-grid {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    .mt-1 { margin-top: 0.5rem; }
+    .flex { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .gap-2 { gap: 0.6rem; }
+    .text-muted { color: #6f5e4c; }
+    .fw-500 { font-weight: 500; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- top bar -->
+  <div class="top-bar">
+    <div class="brand">
+      <h1>Maison Soleil</h1>
+      <span class="sub-head"><i class="far fa-check-circle" style="margin-right:4px; color:#7b9f7b;"></i> BOOKING · CONFIRMED</span>
+    </div>
+    <div class="right-greeting">
+      <span class="welcome"><i class="fas fa-sun" style="margin-right: 6px; color: #c29f7a;"></i>Bienvenue, Lucia.</span>
+      <div class="action-links">
+        <span><i class="fas fa-print"></i> Print receipt</span>
+        <span><i class="far fa-calendar-plus"></i> Add to calendar</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- grid -->
+  <div class="grid-two">
+
+    <!-- LEFT COLUMN -->
+    <div>
+      <!-- ALCOHOL CARD -->
+      <div class="alcohol-card">
+        <div class="label"><i class="far fa-envelope"></i> ALCOHOL CARD</div>
+        <p style="margin-bottom: 0.2rem;">
+          <span class="host">A note from your host, <i class="fas fa-leaf"></i> <strong>Margaux.</strong></span>
+        </p>
+        <p>We’re so glad you’re coming. The shutters will be open, the lemonade cold, and the cat – Poivre – pretending not to notice you.</p>
+      </div>
+
+      <!-- ROOM -->
+      <div class="room-block">
+        <span class="room-label"><i class="fas fa-door-open" style="margin-right: 6px; color:#826e5a;"></i>ROOM</span>
+        <span class="room-name">La Garrigue</span>
+      </div>
+
+      <!-- CHECK-IN / CHECK-OUT + price -->
+      <div class="check-block">
+        <div class="check-row">
+          <div class="check-item">
+            <div class="day">CHECK-IN</div>
+            <div class="date">25 Apr</div>
+            <div class="time">Saturday · 15:00</div>
+          </div>
+          <div class="check-item" style="text-align: right;">
+            <div class="day">CHECK-OUT</div>
+            <div class="date">29 Apr</div>
+            <div class="time">Wednesday · 11:00</div>
+          </div>
+        </div>
+        <div class="price-line">
+          <span>€ 628.00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div>
+      <!-- HOST + breakfast + tax + total -->
+      <div class="host-card">
+        <div class="host-title"><i class="fas fa-user-circle"></i> HOST · Le Soleil · Guest</div>
+        <div class="breakfast-line">Breakfast · 2 guests</div>
+        <div class="totals-grid">
+          <span class="left">Tourist tax</span>
+          <span class="right">€ 14.40</span>
+        </div>
+        <div class="total-paid">
+          <span>TOTAL PAID</span>
+          <span>€ 730.40</span>
+        </div>
+        <div class="paid-meta">
+          <span>PAID · METS · SPP</span>
+          <span class="arrival-badge"><i class="fas fa-arrow-right"></i> ARRIVAL 01</span>
+        </div>
+      </div>
+
+      <!-- CHECK-IN DETAIL -->
+      <div class="info-detail" style="border-top: none; padding-top: 0;">
+        <div class="title"><i class="fas fa-door-open"></i> Check-in from 15:00</div>
+        <div class="sub">Sat, 25 Apr<br>Ring the brass bell by the blue door. If we’re at the market, the key is in the terracotta pot by the olive tree.</div>
+      </div>
+
+      <!-- WIFI -->
+      <div class="info-detail">
+        <div class="title">
+          <i class="fas fa-wifi"></i> WIFI
+          <span class="badge">02</span>
+        </div>
+        <div style="font-size: 0.8rem; color: #4d3d2e;">Le Soleil · Guest</div>
+        <div style="font-size:0.7rem; color:#6f5e4c; margin-top: -0.1rem;">Password below</div>
+        <div class="wifi-box">
+          <span class="network"><i class="fas fa-network-wired"></i> Le Soleil · Guest</span>
+          <div class="pass-group">
+            <span class="password" id="wifiPassword">soleil-2026</span>
+            <button class="copy-btn" id="copyWifiBtn"><i class="far fa-copy"></i> COPY</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BREAKFAST -->
+      <div class="info-detail">
+        <div class="title">
+          <i class="fas fa-utensils"></i> BREAKFAST
+          <span class="badge">03</span>
+        </div>
+        <div class="sub"><strong>Served 8 – 10:30</strong><br>On the terrace<br>Fresh figs, Marseille honey, pain au levain, and espresso.</div>
+        <div class="breakfast-note"><i class="fas fa-info-circle"></i> Gluten-free option? Leave a note the night before.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer-bar">
+    <div class="flex gap-2">
+      <span class="weather"><i class="fas fa-sun"></i> TODAY IN CASSIS · 27°</span>
+      <span style="font-size:0.75rem;">Sunny · light breeze</span>
+    </div>
+    <div class="fat-block">
+      <i class="fas fa-weight-hanging" style="color:#7a684f;"></i> FAT
+      <span>1,867</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  (function() {
+    const copyBtn = document.getElementById('copyWifiBtn');
+    const passwordSpan = document.getElementById('wifiPassword');
+
+    if (copyBtn && passwordSpan) {
+      copyBtn.addEventListener('click', function(e) {
+        const password = passwordSpan.textContent.trim();
+        navigator.clipboard.writeText(password).then(() => {
+          const original = copyBtn.innerHTML;
+          copyBtn.innerHTML = '<i class="fas fa-check"></i> COPIED';
+          setTimeout(() => {
+            copyBtn.innerHTML = original;
+          }, 1800);
+        }).catch(() => {
+          const range = document.createRange();
+          range.selectNode(passwordSpan);
+          window.getSelection().removeAllRanges();
+          window.getSelection().addRange(range);
+          document.execCommand('copy');
+          window.getSelection().removeAllRanges();
+          const original = copyBtn.innerHTML;
+          copyBtn.innerHTML = '<i class="fas fa-check"></i> COPIED';
+          setTimeout(() => {
+            copyBtn.innerHTML = original;
+          }, 1800);
+        });
+      });
+    }
+  })();
+</script>
+
+</body>
+</html>

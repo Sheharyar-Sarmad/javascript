@@ -1,0 +1,180 @@
+
+
+
+    body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: radial-gradient(circle at center, #000428, #004e92);
+    color: white;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  h1 {
+    margin-bottom: 10px;
+  }
+
+  #search {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background-color: #000428;
+    color: white;
+    border: 2px solid white;
+    font-size: 1.2rem;
+    margin-top: 2vh;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .music-player {
+    position: relative;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    padding: 30px;
+    text-align: center;
+    width: 350px;
+    margin: 5vh 0;
+    animation: aura 5s infinite ease-in-out;
+    box-shadow: 0 0 30px 10px rgba(255,255,255,0.2);
+  }
+
+  @keyframes aura {
+    0% { box-shadow: 0 0 60px 15px #ff00c8; }
+    25% { box-shadow: 0 0 80px 20px #00fff2; }
+    50% { box-shadow: 0 0 70px 25px #8b00ff; }
+    75% { box-shadow: 0 0 120px 15px #ff6f00; }
+    100% { box-shadow: 0 0 80px 15px #ff00c8; }
+  }
+
+  img {
+    width: 200px;
+    height: 200px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+  }
+#heart {
+  font-size: 28px;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.3s ease, color 0.3s ease;
+  margin-bottom: 10px;
+}
+
+#heart.active {
+  color: red;
+  transform: scale(1.2);
+}
+
+  .controls button {
+    color: #fff;
+    font-size: 2rem;
+    border-radius: 8px;
+    margin: 10px;
+    padding:  0.5 0.5vw;
+    cursor: pointer;
+    background-color: #000428;
+    transition: 0.3s;
+  }
+
+  .controls button:hover {
+    background-color: rgba(255,255,255,0.3);
+  }
+
+  #heart {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  #heart.active {
+    color: red;
+  }
+
+  #addPlaylist {
+    margin-top: 10px;
+    background: #00b4d8;
+    font-weight: bold;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 8px;
+    color: #ffff;
+  }
+
+  .panel {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    width: 280px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 15px;
+    padding: 15px;
+    display: none;
+    z-index: 10;
+  }
+
+  .panel h3 {
+    margin-top: 0;
+    text-align: center;
+  }
+
+  .song-item {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 8px;
+    cursor: pointer;
+    justify-content: space-between;
+  }
+
+  .song-item img {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    margin-right: 10px;
+  }
+
+  .song-info {
+    flex-grow: 1;
+    text-align: left;
+  }
+
+  .remove-btn {
+    color: red;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .toggle-btn {
+    position: fixed;
+    bottom: 30px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background: #0096c7;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+  }
+
+  #wishlistBtn { left: 30px; }
+  #playlistBtn { right: 30px; }
+
+
+  #btn{
+    margin: 0 10vw;
+    margin-bottom: 10vh;
+  }

@@ -1,0 +1,904 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=B612:ital,wght@0,400;0,700;1,400;1,700&family=Baloo+Bhaijaan+2:wght@400..800&family=Bebas+Neue&family=Dancing+Script:wght@400..700&family=Epunda+Sans:ital,wght@0,300..900;1,300..900&family=IM+Fell+Great+Primer+SC&family=Martel+Sans:wght@200;300;400;600;700;800;900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Oswald:wght@200..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+
+
+
+
+
+
+
+*{
+    margin: 0;
+font-family: "poppins";
+padding: 0;}
+
+.main{
+    background-color: black;
+    height: 70px;margin-top: 0;
+}
+
+
+ nav .navbar{
+    display: flex;
+    margin-inline: auto;
+    margin-top: 0;
+    padding-top: 20px;
+}
+
+.navbar ul{
+  
+    padding-top: 10px;
+}
+
+.navbar ul a{
+    text-decoration: none;
+     gap: 25px;
+       color: rgb(186, 174, 174);
+    padding: 20px;
+    font-weight: 300;
+
+    }
+
+    .navbar ul a:hover{
+        color: ghostwhite;
+    }
+.navbar h1{
+
+
+
+    color: white; 
+    font-family: "poppins";
+
+}
+
+
+nav{
+     margin-left: 150px;
+    margin-left: 150px;
+}
+
+
+.navbar ul{
+    margin-left: 250px;
+   
+    font-family: "poppins";
+}
+
+
+
+
+.navbar i{
+    color: white;
+    margin-left: 150px;
+    font-size: 20px;
+   color: rgb(186, 174, 174);
+  
+}
+
+.navbar i:hover{
+    color: white;
+}
+
+.heading{
+    font-family: "poppins";
+    margin-left: 150px;
+    margin-top: 70px;
+     animation-name: navani;
+    animation-duration: 2s;
+    animation-iteration-count: 1;
+    position: relative;
+    animation-direction: initial;
+}
+.heading p{
+   color: rgb(186, 174, 174);
+    letter-spacing: 8px;
+    font-weight: 300;
+   font-size: 0.70em,;
+}
+
+.heading p:hover{
+    color: white;
+}
+
+.heading h1{
+    font-size: 3rem;
+    font-weight: 800;
+    color: white;
+    line-height: 40px;
+    padding-top: 20px;
+}
+
+.heading .p{
+    line-height: 25px;
+ 
+    font-weight: 300;
+    padding-top: 35px;
+      color: rgb(186, 174, 174);
+    letter-spacing: 0px;
+
+}
+
+.heading .p:hover{
+    color: white;
+}
+
+
+
+.heading button{
+    background-color: rgb(233, 138, 91);
+     padding: 25px;
+     padding-top: 10px;
+     padding-bottom: 10px;
+     color: white;
+     font-weight: 600;
+     margin-top: 30px;
+     border:none ;
+}
+.heading button:hover{
+    background-color: aqua;
+    color: black;
+}
+
+
+.navbar{
+    animation-name: navani;
+    animation-duration: 3s;
+    animation-iteration-count: 1;
+    position: relative;
+    animation-direction: normal;
+
+   
+}
+
+
+
+@keyframes navani {
+    to{
+        top: 0;
+        left: 0;
+    }
+    from{
+        top: 0;
+        left: 1200px;
+        /* transform: translateX(-50%); */
+        
+        
+    }
+    
+}
+
+.one{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    /* margin-left: 55px; */
+     animation-name: pulse-effect,
+   slide-in-bottom,navani,bounce;
+    animation-duration: 1s;
+    animation-iteration-count: 1;
+    position: relative;
+    animation-direction: normal;
+
+
+
+
+
+
+
+
+
+  animation-timing-function: ease-in-out; /* Slow start and end */
+    animation: slide-in-bottom 1s ease-out forwards; /* Runs once and stays at final state */
+   
+}
+
+
+
+@keyframes pulse-effect {
+  0% {
+    transform: scale(1); /* Original size */
+  }
+  50% {
+    transform: scale(1.3); /* Slightly larger */
+  }
+  100% {
+    transform: scale(1); /* Back to original size */
+  }
+}
+
+
+
+@keyframes slide-in-bottom {
+  0% {
+    transform: translateY(120px); /* Start slightly below */
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(5); /* End at original position */
+    opacity: 1;
+  }
+}
+
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+
+.p{
+    padding-top:50px;
+    font-size: 1rem;
+    font-weight: 400;
+    color: gray;
+    transition: 0.2s;
+    padding-left: 170px;
+}
+.p:hover{
+    color: black;
+    
+}
+
+
+
+.firstin img{
+    height: 450px; width: 550px;
+    margin-left: 150px;
+    border-radius: 8px;
+    margin-top: 50px;
+}
+
+.secondin{
+    margin-top: 110px;
+    margin-left: 80px;
+}
+.secondin h1{
+    color: rgb(224, 161, 45);
+    letter-spacing: 9px;
+    font-size: 0.75em;
+    font-weight: 500;
+    padding-bottom: 15px;
+
+}
+
+
+.secondin h2{
+    line-height: 25px;
+    font-weight: 600;
+}
+
+.secondin p{
+    padding-top: 25px;
+    color: gray;
+    line-height: 20px;
+
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.secondin p{
+    color: black;
+
+}
+
+.secondin h3{
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin-top: 40px;
+}
+
+
+.btn{
+    color: black;
+margin-top: 20px;
+    border: 1px solid black;
+    background-color: transparent;
+    padding: 10px 25px;
+    border-radius: 4px;
+      border: none;
+      justify-content: space-around;
+      word-spacing: 20px;
+     
+      margin-right: 20px;
+}
+
+.btn:hover{
+    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+}
+
+
+.bttn{
+    color:white;
+
+    background-color: rgb(247, 163, 8);
+    padding: 10px 25px;
+    margin-top: 20px;
+    border-radius: 4px;
+    border: none;
+  
+}
+
+.bttn:hover{
+    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+}
+.two{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+}
+.twoin{
+    margin-top: 100px;
+    margin-left: 150px;
+}
+.twoin h1{
+    font-size: 1.50em;
+    font-weight: 600;
+    padding-bottom: 30px;
+}
+
+.twoin p{
+    font-size: 0.75rem;
+  color: gray;
+  line-height: 25px;
+  transition: 0.2s;
+}
+
+.twoin p:hover{
+    color: black;
+}
+
+.twoout{
+      margin-top: 100px;
+    margin-left: 250px;
+}
+.twoout h1{
+  font-size: 1.50em;
+    font-weight: 600;
+    padding-bottom: 30px;
+    
+}
+
+.gridop{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+}
+.gridtwo{
+     line-height: 40px;
+    
+     margin-left: -40px;
+     color: orange;
+}
+.gridone ul{
+    line-height: 40px;
+  position: relative;
+  right: 230px;
+}
+.gridone{
+    position: relative;
+    right: -250px;
+}
+
+.four{
+    margin-top: -800px;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+}
+
+
+
+@keyframes loading {
+  0%{
+    transform: rotateX('0deg');
+
+     transform: rotateY('0deg');
+      transform: rotateZ('0deg');
+  }
+  33%{
+    transform: rotateX('180deg');
+    
+    transform: rotateY('0deg');
+     transform: rotateZ('0deg');
+  }
+  67%{
+     transform: rotateX('180deg');
+    
+    transform: rotateY('180deg');
+     transform: rotateZ('0deg');
+  }
+  100%{
+    
+     transform: rotateX('180deg');
+    
+    transform: rotateY('180deg');
+     transform: rotateZ('0deg');}
+  
+}
+  
+
+.onefour{
+    display: grid;
+    margin-top: 100px;
+
+}
+
+.onefour img{
+    width: 450px;
+    height: 350;
+ padding-bottom: 20px;
+   border-radius: 5px;
+    margin-left: 150px;
+    
+    
+}
+
+
+
+.twofour img{
+    margin-top: 100px;
+       border-radius: 5px;
+         animation-name: loading;
+  animation-timing-function: ease-in;
+  animation-iteration-count: infinite;
+  animation-duration: 2s;
+  position: relative;
+
+}
+
+
+.ani{
+    animation-name: bounce;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    position: relative;
+    
+}
+
+
+
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+
+.H{
+    text-align: center;
+    margin-top: 150px;
+    margin-bottom: 100px;
+    font-weight: 500;
+   
+}
+
+
+
+.five{
+    display: grid;
+ grid-template-columns: repeat(3,1fr);
+    margin-left: 100px;
+}
+
+.fivein{
+    height: 200px;
+     transition: 0.2s;
+    width: 300px;
+}
+
+
+.fbtn{
+    display: flex;
+justify-content: center;
+align-items: center;
+flex-direction: column;
+}
+
+.fbtn h1{
+    padding-bottom: 20px;
+    font-weight: 450;
+    font-size: 1.25rem;
+}
+
+.fbtn button{
+    background-color: rgb(247, 163, 8);
+    padding: 15px 15px;
+    color: white;
+    font-weight: 500;
+    border-radius: 4px;
+    border: none;
+    transform: 0.2s;
+}
+
+.fbtn button:hover{
+
+
+     box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+ 
+}
+
+
+
+
+
+
+
+   .two{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    margin-top: 400px;
+    padding-left: 150px;
+   margin-bottom: 200px;
+   
+   }
+
+
+   .two img{
+    position: relative;
+    top: 50px;
+    left: 30px;
+   }
+
+
+   .back{
+box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+     
+    height: 200px;
+    width: 300px;
+    border-radius: 10px;
+    margin-top: -145px;
+ 
+   }
+
+   .back h1{
+    padding-top: 50px;
+    padding-bottom: 20px;
+   }
+
+   .mushkil{
+    margin-top: -40px;
+    
+   }
+   .back{
+    
+    margin-left: 25x;
+text-align: center;
+display: flex;
+justify-content: center;
+align-items: center;
+font-family: "poppins";
+flex-direction: column;
+padding-top: 50px;
+   }
+
+   .back a{
+        color: gray;
+
+    text-decoration: none;
+    padding-bottom: 50px;
+
+   }
+
+
+
+
+   
+  .last1{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    margin-left: 145px;
+    margin-top: 100px;
+    
+  }
+
+ .last{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+ }
+
+
+
+
+
+
+  .last1 h1{
+    color: black;
+    font-family: "Poppins";
+    font-weight: 500;
+    font-size: 2em;
+    line-height: 30px;
+    text-align: left;
+  }
+
+
+  .last p{
+    color: black;
+    font-size: 0.9em;
+    font-weight: 300;
+    font-family: "poppins";
+    padding-top: 20px;
+  }
+
+  .last1-img img{
+    height: 450px;
+   border-radius:8px ;
+   
+    width: 500px;
+  }
+
+
+  footer{
+    height: 350px;
+    margin-top: 100px;
+   
+    background-color: rgb(54, 52, 52);
+  }
+
+  .five{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    margin-top: 10px;
+    margin-left: 250px;
+  }
+
+
+
+
+
+
+  
+ nav .navbar{
+    display: flex;
+    margin-inline: auto;
+}
+
+.navbar ul{
+  
+    padding-top: 10px;
+}
+
+.navbar ul a{
+    text-decoration: none;
+     gap: 25px;
+       color: rgb(186, 174, 174);
+    padding: 20px;
+    font-weight: 300;
+
+    }
+
+    .navbar ul a:hover{
+        color: ghostwhite;
+    }
+.navbar h1{
+
+
+
+    color: white; 
+    font-family: "poppins";
+
+}
+
+.navbar{
+    margin-top: 40px;
+ 
+}
+
+nav{
+     margin-left: 150px;
+    margin-left: 150px;
+}
+
+
+.navbar ul{
+    margin-left: 250px;
+   
+    font-family: "poppins";
+}
+
+
+
+.line{
+    margin-left: 150px;
+    margin-right: 150px;
+    height: 1px;
+    background-color: rgb(204, 197, 197);
+    width: 70%;
+    padding-top: 0px;
+    margin-top: 30px;
+}
+
+
+.navbar i{
+    color: white;
+    margin-left: 150px;
+    font-size: 20px;
+   color: rgb(186, 174, 174);
+  
+}
+
+.navbar i:hover{
+    color: white;
+}
+
+
+.last3 p{
+    padding-top:30px ;
+     color: white;
+     font-family: "poppins";
+    padding-left: -60px;
+    font-style: 0.75em;
+    font-weight: 300;
+}
+
+
+.last3{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.animation {
+
+   display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+  margin-top: -300px;
+  
+   animation-name: shine-sweep;
+   animation-name: aura-pulse;
+   animation-duration: 2s;
+   animation-iteration-count: infinite;
+   
+}
+
+
+
+.fivein {
+  border-radius: 6px;
+padding-bottom: 300px;
+  animation-name: pulse-effect;
+  animation-duration: 2s; /* Duration of one animation cycle */
+  animation-iteration-count: infinite; /* Repeats indefinitely */
+  animation-timing-function: ease-in-out; /* Slow start and end */
+}
+
+.fivein{
+  animation: slide-in-bottom 1s ease-out forwards; /* Runs once and stays at final state */
+
+}
+
+
+
+.fivein img {
+  border-radius: 6px;
+padding-bottom: 300px;
+  animation-name: pulse-effect;
+  animation-duration: 2s; /* Duration of one animation cycle */
+  animation-iteration-count: infinite; /* Repeats indefinitely */
+  animation-timing-function: ease-in-out; /* Slow start and end */
+}
+
+.fivein {
+  animation: slide-in-bottom 1s ease-out forwards; /* Runs once and stays at final state */
+
+}
+
+.fbtn{
+    margin-top: -250px;
+    margin-bottom: -60px;
+}
+
+
+
+
+
+
+
+
+@keyframes pulse-effect {
+  0% {
+    transform: scale(1); /* Original size */
+  }
+  50% {
+    transform: scale(1.3); /* Slightly larger */
+  }
+  100% {
+    transform: scale(1); /* Back to original size */
+  }
+}
+
+
+
+@keyframes slide-in-bottom {
+  0% {
+    transform: translateY(40px); /* Start slightly below */
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(5); /* End at original position */
+    opacity: 1;
+  }
+}
+
+
+
+
+
+.scene{
+  margin-left: 400px;
+  margin-bottom: 200PX;
+}
+
+
+
+.scene {
+    width: 600px;
+    height: 350px;
+    perspective: 1000px; /* Defines a 3D viewing perspective */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pack {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d; /* Ensures child elements are positioned in 3D space */
+    animation: packRotate 20s infinite linear; /* Applies the rotation animation */
+}
+
+.pack img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Position and rotate each image in the pack */
+.pack img:nth-child(1) { transform: rotateY(0deg) translateZ(150px); }
+.pack img:nth-child(2) { transform: rotateY(72deg) translateZ(150px); }
+.pack img:nth-child(3) { transform: rotateY(144deg) translateZ(150px); }
+.pack img:nth-child(4) { transform: rotateY(216deg) translateZ(150px); }
+.pack img:nth-child(5) { transform: rotateY(288deg) translateZ(150px); }
+
+/* Defines the rotation animation */
+@keyframes packRotate {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(360deg); }
+}
+
+
+
+
+
+
+
+
+

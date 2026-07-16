@@ -1,0 +1,276 @@
+/* ==================== GLOBAL STYLES ==================== */
+:root {
+  /* Define rainbow colors as CSS variables for easy updates */
+  --color-red: #ff3838;
+  --color-orange: #ff9d00;
+  --color-yellow: #fff300;
+  --color-green: #3fff00;
+  --color-blue: #0087ff;
+  --color-indigo: #8e2de2;
+  --color-violet: #7851c5;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #121212; /* Dark background */
+  color: #e0e0e0; /* Light text for contrast */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+  position: relative; /* Set body to relative for pseudo-element positioning */
+}
+
+/* ==================== KEYFRAME ANIMATIONS ==================== */
+
+/* Animation for the rainbow gradient background effect */
+@keyframes rainbow-glow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Pulsing animation for the submit button */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+  }
+  70% {
+    transform: scale(1.03);
+    box-shadow: 0 0 10px 10px rgba(255, 255, 255, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+
+/* Main glow animation for the background */
+@keyframes fairy-glow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==================== BODY GLOW EFFECT ==================== */
+
+body::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    transparent,
+    var(--color-violet),
+    var(--color-indigo),
+    var(--color-blue),
+    var(--color-green),
+    var(--color-yellow),
+    var(--color-orange),
+    var(--color-red),
+    transparent
+  );
+  filter: blur(50px); /* Adjust blur for the background effect */
+  animation: fairy-glow 15s linear infinite; /* Animates the rotation and glow */
+  z-index: -1; /* Place glow behind everything else */
+}
+
+/* ==================== WRAPPER AND HEADER STYLES ==================== */
+
+#wrapper {
+  background: rgba(0, 0, 0, 0.3); /* Semi-transparent dark background */
+  backdrop-filter: blur(0px); /* Glassmorphism effect */
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 40px;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  text-align: center;
+  position: relative; /* Maintain relative positioning for content */
+  /* z-index: 9999999999;  */
+}
+
+h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.5em;
+  margin-bottom: 20px;
+  font-weight: 700;
+  /* Rainbow gradient text effect */
+  background: linear-gradient(
+    45deg,
+    var(--color-red),
+    var(--color-orange),
+    var(--color-yellow),
+    var(--color-green),
+    var(--color-blue),
+    var(--color-indigo),
+    var(--color-violet)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: rainbow-glow 8s ease infinite; /* Slower animation for heading */
+  background-size: 400% 400%;
+}
+
+p {
+  font-size: 1.2em;
+  margin: 5px 0;
+  line-height: 1.6;
+}
+.resultParas p{
+    font-size: 2rem;
+}
+
+/* ==================== FORM AND INPUT STYLES ==================== */
+
+.form {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#guess {
+  font-size: 1.2em;
+  margin-bottom: 10px;
+  color: #b0b0b0;
+}
+
+.guessField {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  color: #fff;
+  padding: 15px;
+  font-size: 1.2em;
+  width: 80%;
+  max-width: 300px;
+  text-align: center;
+  margin-bottom: 20px;
+  transition: all 0.3s ease-in-out;
+}
+
+.guessField:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 10px rgba(0, 191, 255, 0.5); /* Blue glowing effect on focus */
+}
+
+/* ==================== BUTTON STYLES WITH ANIMATIONS ==================== */
+
+.guessSubmit {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(
+    45deg,
+    var(--color-red),
+    var(--color-orange),
+    var(--color-yellow),
+    var(--color-green),
+    var(--color-blue),
+    var(--color-indigo),
+    var(--color-violet)
+  );
+  background-size: 400% 400%;
+  color: #121212;
+  font-weight: 700;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 50px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  animation: rainbow-glow 6s linear infinite, pulse 2s infinite;
+}
+
+/* Hover and active effects for buttons */
+.guessSubmit:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+.guessSubmit:active {
+  transform: translateY(0);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* ==================== RESULT AREA STYLES ==================== */
+
+.resultParas {
+  margin-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 20px;
+}
+
+.guesses,
+.lastResults {
+  font-weight: bold;
+  font-size: 1.1em;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.lowOrHi {
+  font-size: 1.5em;
+  font-weight: 600;
+  margin: 20px 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  /* Glowing rainbow text on the message */
+  background: linear-gradient(
+    45deg,
+    var(--color-red),
+    var(--color-orange),
+    var(--color-yellow),
+    var(--color-green),
+    var(--color-blue),
+    var(--color-indigo),
+    var(--color-violet)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 400% 400%;
+  animation: rainbow-glow 8s ease infinite;
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 2em;
+  }
+
+  .guessField {
+    width: 100%;
+  }
+
+  .guessSubmit {
+    font-size: 1em;
+    padding: 12px 25px;
+  }
+
+  #wrapper {
+    padding: 20px;
+  }
+}

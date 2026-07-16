@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ab hai kuch na kuch</title>
+</head>
+<style>
+    div{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    .ello{
+        display: flex;
+        height: 100vh;
+         width: 50vw;
+         background-color: black;
+         transform: translateX(-100vw);
+    }
+</style>
+<body>
+    <main>
+        <div>
+          <input type="text" id="input">
+        </div>
+        <div class="ello"></div>
+    </main>
+ 
+    <script>
+      function helloo(){
+        let b = document.getElementById("input");
+        b.addEventListener("click",function(){
+        let ello =- document.querySelector(".ello");
+        ello.style.transform = 'translateX(0)'
+        })
+      }
+      helloo();
+    </script>
+</body>
+</html>

@@ -1,0 +1,413 @@
+
+@import url('https://fonts.googleapis.com/css2?family=B612:ital,wght@0,400;0,700;1,400;1,700&family=Baloo+Bhaijaan+2:wght@400..800&family=Bebas+Neue&family=Dancing+Script:wght@400..700&family=Epunda+Sans:ital,wght@0,300..900;1,300..900&family=IM+Fell+Great+Primer+SC&family=Martel+Sans:wght@200;300;400;600;700;800;900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Oswald:wght@200..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=B612:ital,wght@0,400;0,700;1,400;1,700&family=Baloo+Bhaijaan+2:wght@400..800&family=Bebas+Neue&family=Dancing+Script:wght@400..700&family=Epunda+Sans:ital,wght@0,300..900;1,300..900&family=IM+Fell+Great+Primer+SC&family=Martel+Sans:wght@200;300;400;600;700;800;900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Oswald:wght@200..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+
+@import url('https://fonts.googleapis.com/css2?family=B612:ital,wght@0,400;0,700;1,400;1,700&family=Baloo+Bhaijaan+2:wght@400..800&family=Bebas+Neue&family=Dancing+Script:wght@400..700&family=Epunda+Sans:ital,wght@0,300..900;1,300..900&family=IM+Fell+Great+Primer+SC&family=Martel+Sans:wght@200;300;400;600;700;800;900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Oswald:wght@200..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=B612:ital,wght@0,400;0,700;1,400;1,700&family=Baloo+Bhaijaan+2:wght@400..800&family=Bebas+Neue&family=Dancing+Script:wght@400..700&family=Epunda+Sans:ital,wght@0,300..900;1,300..900&family=IM+Fell+Great+Primer+SC&family=Martel+Sans:wght@200;300;400;600;700;800;900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Oswald:wght@200..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+
+/* yahan se nav ki styling shuru hai  */
+
+nav{
+
+    display: flex;
+    flex-direction: row
+    ;
+    flex-wrap: wrap;
+    justify-content: space-between;
+
+}
+
+nav h1{
+      font-family: "IM Fell Great SC";
+  font-weight: 900;
+  font-style: normal;
+padding-left: 200px;
+ 
+  font-size: 2.50em;
+  
+}
+
+nav ul{
+    display: flex;
+    list-style: none;
+    padding-top: 30px;
+    /* padding-left: 100px; */
+    gap: 40px;
+    padding-right: 200px;
+    font-family: "poppins";
+    font-size: 0.75rem;
+    
+}
+
+nav a{
+    text-decoration: none;
+    color: rgb(122, 113, 113);
+    transition: al 0.2s;
+}
+nav a:hover{
+    color: black;
+    
+}
+
+
+
+
+/* ye 2nd section ki styling */
+
+
+.img img{
+    height: 600px;
+    gap: 100px;
+    width: 1300px;
+    border-radius: 19px;
+    margin: auto;
+    margin-left:90px;
+    margin-top: 50px;
+    margin-bottom:150px;
+}
+
+
+.imgup{
+    position: relative;
+    bottom: 550px;
+    left: 150px;
+    color: white;
+}
+
+.imgup h1{
+font-size: 3rem;
+
+}
+.imgup p{
+    font-family: "poppins";
+    padding-bottom: 50px;
+
+
+}
+
+.btn{
+  
+  background-color: #02807f;
+    border: none;
+  border-radius: 5px;
+  color: white;
+  font-size: 1.25em;
+  font-weight: 500;
+   padding: 20px;
+    height: 30px;
+
+}
+
+
+.btn button{
+    background-color: #02807f;
+    border: none;
+     color: white;
+  font-size: 1.25em;
+  font-weight: 500;
+
+}
+
+.btn button:hover{
+   
+    color: aliceblue;
+}
+
+
+
+
+.colection {
+    
+padding-bottom: 60px;
+  
+    margin-top: -200px;
+    color: #BBD2C5;  /* fallback for old browsers */
+
+font-size: 7rem;
+ height: 25px;
+ display: flex;
+ justify-content: center;
+ align-items:center ;
+ transition: all 0.2s;
+  font-family: "IM Fell Great SC";
+}
+
+.colection:hover{
+    color: black;
+
+}
+
+
+.collection{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    padding-left: 120px;
+    margin-bottom: 50px;
+}
+
+
+.contimg{
+    display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  margin-left: 65px;
+}
+
+.one p{
+    text-align: center;
+    font-family: "poppins";
+    font-size: 0.75rem;
+    color: gray;
+    transition: all 0.2s;
+}
+
+.one p:hover{
+    color: black;
+}
+
+.one h1{
+     font-family: "IM Fell Great SC";
+    text-align: center;
+    font-weight: 600;
+}
+
+
+
+
+
+
+
+
+
+.sift{
+   height: 500px;
+    margin: 60px;
+    margin: 60px;
+background-color: rgb(41, 38, 38);
+border-radius: 10px;
+}
+
+
+.h1 h1{
+    color: WHITE;
+    font-size: 3rem;
+    text-align: center;
+    padding-top: 50px;
+    font-family: "IM Fell Great SC";
+    font-weight: 700;
+
+}
+
+.h1 p{
+    color: WHITE;
+    font-size: 0.75rem;
+    text-align: center;
+    padding-top: 15px;
+    font-family: "poppins";
+
+  transition: 0.2s;
+  line-height: 25px;
+  margin-bottom: 150px;
+}
+
+.three{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    margin: auto;
+
+}
+
+.first{
+    color: white;
+ 
+   width: 300px;
+    background-color: #02807f;
+    height: 350px;
+    border-radius: 10px; 
+    margin: auto;
+}
+
+.first img{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 40px;
+    padding-bottom: 20px;
+    padding-left: 120px;
+  
+}
+
+
+
+.first h1{
+ text-align: center;
+ font-family: "IM Fell Great SC";
+ font-weight: 400;
+}
+
+.first p{
+   text-align: center;
+   font-size: 0.75em;
+   transition: 0.2 s;
+    color: white;
+    font-family: "poppins";
+    line-height: 25px;
+    padding-top: 20px;
+}
+
+ .slast{
+   display: grid;
+   grid-template-columns: 1fr 1fr 1fr;
+ }
+
+.slast h1{
+    color: gray;
+     font-family: "IM Fell Great SC";
+     font-size: 1.50rem;
+     font-weight: 900;
+     margin-top: 100px;
+     margin-left: 50px;
+    margin-bottom: 60px;
+  }
+
+
+  .line{
+     margin-left: 47px; 
+      margin-bottom: 20px;
+  }
+
+
+
+.extreme{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+   
+
+.inex{
+    padding-top: 80px;
+    padding-left: 50px;
+}
+
+
+  .inex h1{
+       font-size: 2.25rem;
+       font-family: "IM Fell Great SC";
+        color: burlywood;
+        font-weight: 800;
+
+
+  }
+
+
+
+
+  
+  .inex h2{
+       font-size: 1.75rem;
+       font-family: "IM Fell Great SC";
+    
+        font-weight: 800;
+
+
+  }
+
+
+  .inex p{
+    color: gray;
+    line-height: 25px;
+
+  }
+
+
+
+
+
+
+
+
+
+ .button{
+ display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+ }
+
+
+
+  .button button{
+   
+    padding: 40px;
+    background-color: #02807f;
+    color: white;
+    padding-top: 20px;
+    padding-bottom:20px ;
+    border-radius: 4px;
+    font: 900;
+    font-size: 1.50em;
+    border: none;
+  }
+
+  .button button:hover{
+    background-color: black;
+    color: white;
+  }
+
+  .bottomnav{
+    margin:100px;
+    margin-bottom: 100px;
+    margin-left: 50px;
+    margin-right: 50px;
+    background-color: rgb(65, 57, 57);
+    height: 70px;
+  }
+  .navbar{
+    margin-bottom: 100px;
+  }
+
+
+  .bottomnav h1{
+    color: white;
+    padding-top: 0px;
+
+  }
+
+  .bottomnav ul li{
+    color: gray;
+    transition: 0.2s;
+
+
+  }
+
+  .bottomnav ul li:hover{
+   color: white;
+  }
+
+.bottomnav i{
+    color: gray;
+       top: 15px;
+    gap: 5px;
+    position: relative;
+    top: 25px;
+    right: 20px;
+    transition: 0.2s;
+}
+
+.bottomnav i:hover{
+    color: white;
+}
+
+
+
+
+/* khatam hogyi coding 😭😭😭😭😭👍👍 */

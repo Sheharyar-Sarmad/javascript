@@ -1,0 +1,40 @@
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+.main{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    max-width: 100vw;
+}
+
+
+.main img{
+    height: 60vh;
+    width: 22vw;
+    overflow:hidden;
+}
+
+
+
+.hover{
+    height: 60vh;
+    width: 22vw;
+    position: absolute;
+    background-color: transparent;
+ opacity: 0;
+ top: -100%;
+}
+
+.main img:hover .hover{
+   top: 0;
+}

@@ -1,0 +1,36 @@
+
+
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0 auto;
+    height: 100%;
+    width: 100%;
+     margin: 0 auto;
+}
+.green{
+    background-color: transparent;
+    height: 40vh;
+    width: 20vw;
+    border: 1px solid gray;
+    border-radius: 50%;
+
+    transition: all 0.3s;
+}
+
+.main{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4vh;
+    flex-wrap: wrap;
+}.green.active {
+    background-color: green;
+}
